@@ -2,7 +2,17 @@
 // Simple functions the pages use to save and load days.
 // The pages never talk to Firebase directly, only through these functions.
 
-import { collection, doc, getDoc, setDoc } from "firebase/firestore";
+import {
+  collection,
+  deleteDoc,
+  doc,
+  getDoc,
+  getDocs,
+  orderBy,
+  query,
+  setDoc,
+  where,
+} from "firebase/firestore";
 import { auth, db } from "../firebase";
 import type { DayEntry } from "../types";
 
@@ -65,4 +75,42 @@ export async function getEntry(date: string): Promise<DayEntry> {
 // Get today's values
 export function getToday(): Promise<DayEntry> {
   return getEntry(getTodayDate());
+}
+
+// The date a number of days ago, e.g. 6 days ago = "2026-11-24"
+function getDateDaysAgo(daysAgo: number): string {
+  const date = new Date();
+  date.setDate(date.getDate() - daysAgo);
+  return formatDate(date);
+}
+
+// Get the last few days (7 if no number is given), newest first.
+// Days with nothing saved are not included.
+export async function getLastDays(count = 7): Promise<DayEntry[]> {
+  const firstDate = getDateDaysAgo(count - 1);
+  const lastDaysQuery = query(
+    getDaysCollection(),
+    where("date", ">=", firstDate),
+    orderBy("date", "desc"),
+  );
+  const snapshot = await getDocs(lastDaysQuery);
+  return snapshot.docs.map((day) => ({
+    ...emptyDay(day.id),
+    ...(day.data() as DayChanges),
+  }));
+}
+
+// Get every saved day, newest first (for History "All time")
+export async function getAllDays(): Promise<DayEntry[]> {
+  const allDaysQuery = query(getDaysCollection(), orderBy("date", "desc"));
+  const snapshot = await getDocs(allDaysQuery);
+  return snapshot.docs.map((day) => ({
+    ...emptyDay(day.id),
+    ...(day.data() as DayChanges),
+  }));
+}
+
+// Delete one day (for example a wrong entry in History)
+export async function deleteEntry(date: string): Promise<void> {
+  await deleteDoc(doc(getDaysCollection(), date));
 }
