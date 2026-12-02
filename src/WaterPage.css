@@ -1,0 +1,131 @@
+/* Water page */
+.water-page {
+  --water-dark: #15192e;
+  --water-navy: #293563;
+  --water-blue: #73b5f5;
+  --water-light: #eaf1fc;
+  box-sizing: border-box;
+  min-height: 80vh;
+  padding: clamp(20px, 5vw, 64px);
+  background: var(--water-dark);
+  color: white;
+}
+.water-page * {
+  box-sizing: border-box;
+}
+.water-content {
+  max-width: 680px;
+  margin: 0 auto;
+}
+.water-back {
+  color: #b9d8fa;
+  text-decoration: none;
+}
+.water-back:hover {
+  text-decoration: underline;
+}
+.water-page h1 {
+  font-size: clamp(28px, 5vw, 40px);
+  margin: 28px 0 20px;
+}
+.water-card,
+.water-feedback {
+  background: var(--water-light);
+  color: var(--water-dark);
+  border-radius: 20px;
+  padding: clamp(20px, 4vw, 32px);
+  box-shadow: 0 8px 24px rgba(115, 181, 245, 0.15);
+}
+.water-card h2 {
+  font-size: clamp(24px, 4vw, 32px);
+  margin: 0 0 20px;
+}
+.water-glasses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.water-glass {
+  display: inline-block;
+  width: 36px;
+  height: 52px;
+  flex-shrink: 0;
+  background: linear-gradient(to top, #73b5f5 0 60%, #fff 60%);
+  border: 2px solid #293563;
+  border-radius: 3px 3px 9px 9px;
+  transform: perspective(100px) rotateX(-10deg);
+}
+.water-actions {
+  display: flex;
+  gap: 12px;
+}
+.water-button {
+  min-height: 48px;
+  padding: 12px 20px;
+  border: 2px solid #73b5f5;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--water-dark);
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+.water-actions .water-button {
+  flex: 1;
+}
+.water-remove {
+  background: white;
+}
+.water-add {
+  background: var(--water-blue);
+}
+.water-remove:hover:not(:disabled) {
+  background: #dceaff;
+}
+.water-add:hover {
+  background: #56a4ee;
+}
+.water-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.water-page :is(button, a):focus-visible {
+  outline: 3px solid #367cc4;
+  outline-offset: 4px;
+}
+.water-back:focus-visible {
+  outline-color: white;
+}
+.water-info {
+  margin: 20px 0 0;
+  text-align: center;
+  color: #526581;
+  font-size: 14px;
+}
+.water-feedback {
+  margin-top: 20px;
+}
+.water-feedback h3 {
+  margin: 0;
+  color: #267347;
+}
+.water-feedback p {
+  line-height: 1.6;
+}
+.water-feedback .water-back {
+  color: #293563;
+  display: inline-block;
+  margin: 12px;
+  text-decoration: underline;
+}
+@media (max-width: 360px) {
+  .water-actions {
+    flex-direction: column;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .water-button {
+    transition: none;
+  }
+}
