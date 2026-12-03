@@ -1,0 +1,125 @@
+/* When the Today page is shown, the whole screen gets the moodboard colors */
+body:has(.today-page) {
+  --navy: #0b1020;
+  --indigo: #2e3168;
+  --blue: #79b6ea;
+  --white: #f3f4f6;
+
+  background-color: var(--navy);
+}
+
+/* The navbar: navy background and white text */
+body:has(.today-page) .navbar {
+  background-color: var(--navy);
+}
+
+body:has(.today-page) .navbar-logo,
+body:has(.today-page) .navbar-links a,
+body:has(.today-page) .navbar-button {
+  color: var(--white);
+}
+
+/* Keeps the page content in line with the navbar */
+.today-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 64px;
+}
+
+/* The date at the top, big and white with a soft blue glow */
+.today-date {
+  margin: 0 0 48px;
+  text-align: center;
+  font-size: 48px;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -2px;
+  color: var(--white);
+  text-shadow: 0 0 16px rgba(121, 182, 234, 0.5);
+}
+
+.today-title {
+  margin: 0 0 24px;
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--white);
+}
+
+/* The three cards in a row. wrap = they move to a new row on small screens */
+.today-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+/* White rounded cards, like on the moodboard */
+.today-card {
+  flex: 1;
+  min-width: 220px;
+  padding: 28px 24px;
+  border-radius: 24px;
+  background-color: var(--white);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  text-align: center;
+}
+
+/* "WATER", "SLEEP" and "MOOD" - small, blue and spaced out */
+.today-label {
+  margin: 0 0 16px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--indigo);
+}
+
+/* "4 / 8 glasses", "7.5 hours" or "Not logged yet" */
+.today-value {
+  margin: 0 0 16px;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+/* The empty water bar */
+.today-bar {
+  height: 10px;
+  border-radius: 10px;
+  background-color: #d9dde3;
+  overflow: hidden;
+}
+
+/* The blue part of the bar */
+.today-bar-fill {
+  height: 100%;
+  border-radius: 10px;
+  background-color: var(--blue);
+}
+
+/* "Log sleep" and "Log mood" look like the blue "+1 glass" button */
+.today-card a {
+  display: inline-block;
+  padding: 10px 24px;
+  border-radius: 999px;
+  background-color: var(--blue);
+  color: var(--navy);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.today-card a:hover {
+  background-color: var(--indigo);
+  color: var(--white);
+}
+
+/* Smaller sizes on phones */
+@media (max-width: 600px) {
+  .today-page {
+    padding: 24px;
+  }
+
+  .today-date {
+    margin-bottom: 24px;
+    font-size: 30px;
+  }
+}
