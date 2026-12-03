@@ -1,30 +1,47 @@
-import { useState } from 'react'
-import './MoodPage.css'
+import { useEffect, useState } from "react"; // NEW: useEffect
+import { getToday, saveEntry } from "../services/entries"; // NEW
+import "./MoodPage.css";
 
 // The five choices, from worst (score 1) to best (score 5)
 const moods = [
-  { emoji: '😞', label: 'Bad' },
-  { emoji: '😕', label: 'Meh' },
-  { emoji: '😐', label: 'Okay' },
-  { emoji: '🙂', label: 'Good' },
-  { emoji: '😄', label: 'Great' },
-]
+  { emoji: "😞", label: "Bad" },
+  { emoji: "😕", label: "Meh" },
+  { emoji: "😐", label: "Okay" },
+  { emoji: "🙂", label: "Good" },
+  { emoji: "😄", label: "Great" },
+];
 
 function Mood() {
   // The picked mood's score, 1 to 5. 0 = nothing picked yet.
-  const [selectedMood, setSelectedMood] = useState(0)
+  const [selectedMood, setSelectedMood] = useState(0);
 
   // true = show the "Saved ✓" message
-  const [isSaved, setIsSaved] = useState(false)
+  const [isSaved, setIsSaved] = useState(false);
+  // NEW: text shown if saving fails
+  const [errorMessage, setErrorMessage] = useState("");
+
+  // NEW: when the page opens, show the mood already saved for today
+  useEffect(() => {
+    async function loadToday() {
+      const today = await getToday();
+      setSelectedMood(today.mood);
+    }
+    loadToday();
+  }, []);
 
   function pickMood(score: number) {
-    setSelectedMood(score)
-    setIsSaved(false)
+    setSelectedMood(score);
+    setIsSaved(false);
   }
-
-  function saveMood() {
-    // Later: save selectedMood to the database here.
-    setIsSaved(true)
+  // NEW: really save to the database, then show "Saved ✓"
+  async function saveMood() {
+    setErrorMessage("");
+    try {
+      await saveEntry({ mood: selectedMood });
+      setIsSaved(true);
+    } catch {
+      setErrorMessage("Could not save. Please try again.");
+    }
   }
 
   return (
@@ -39,7 +56,11 @@ function Mood() {
           {moods.map((mood, index) => (
             <button
               key={mood.label}
-              className={selectedMood === index + 1 ? 'mood-button selected' : 'mood-button'}
+              className={
+                selectedMood === index + 1
+                  ? "mood-button selected"
+                  : "mood-button"
+              }
               onClick={() => pickMood(index + 1)}
             >
               <span className="mood-face">{mood.emoji}</span>
@@ -50,6 +71,7 @@ function Mood() {
 
         <div className="mood-save">
           {isSaved && <p className="mood-saved">Saved ✓</p>}
+          {errorMessage && <p role="alert">{errorMessage}</p>}
 
           <button
             className="mood-save-button"
@@ -61,7 +83,7 @@ function Mood() {
         </div>
       </div>
     </div>
-  )
+  );
 }
 
-export default Mood
+export default Mood;
