@@ -4,6 +4,7 @@ export type DayEntry = {
   date: string; // the date, e.g. "2026-11-12"
   water: number; // number of glasses of water
   sleepHours: number; // hours of sleep, e.g. 7.5
+  sleepQuality: number; // how well you slept, 1 to 5 (0 = not filled in)
   mood: number; // mood from 1 to 5
   note: string; // short note about the day
 };
