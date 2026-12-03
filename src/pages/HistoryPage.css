@@ -1,0 +1,285 @@
+/* The navy background covers the whole page under the navbar, like the Mood page */
+.history-page {
+  min-height: calc(100vh - 79px); /* full screen minus the navbar's height */
+  box-sizing: border-box;
+  padding: 56px 64px;
+  background-color: #1a2447;
+  font-family: 'Lexend', system-ui, sans-serif;
+  color: #1a2447;
+}
+
+/* Big wide italic heading with a blue glow, like "Moodboard" */
+.history-title {
+  margin: 0 0 48px;
+  text-align: center;
+  font-family: 'Unbounded', 'Lexend', sans-serif;
+  font-size: 48px;
+  font-weight: 800;
+  font-style: italic;
+  color: #eaf2ff;
+  text-shadow: 0 0 24px rgba(109, 182, 255, 0.7);
+}
+
+/* "Loading…" and error messages */
+.history-message {
+  text-align: center;
+  font-size: 18px;
+  color: #eaf2ff;
+}
+
+/* "This week" and "Your days" */
+.history-section {
+  max-width: 1000px;
+  margin: 0 auto 48px;
+}
+
+.history-heading {
+  margin: 0 0 20px;
+  font-size: 24px;
+  font-weight: 600;
+  color: #eaf2ff;
+}
+
+/* Cards side by side. wrap = they move to a new row on small screens */
+.history-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.history-row > * {
+  flex: 1;
+  min-width: 260px;
+}
+
+/* The light card, like the cards on the moodboard */
+.history-card {
+  box-sizing: border-box;
+  padding: 24px 28px;
+  background-color: #eaf2ff;
+  border-radius: 28px;
+  box-shadow: 0 0 40px rgba(109, 182, 255, 0.25);
+}
+
+/* Small spaced-out labels: "WATER", "SLEEP", "MOOD" */
+.history-label {
+  display: block;
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #3f6fb8;
+}
+
+/* The big average number, e.g. "6.5" */
+.history-big {
+  margin: 0;
+  font-size: 40px;
+  font-weight: 700;
+}
+
+.history-unit {
+  font-size: 18px;
+  font-weight: 400;
+}
+
+/* ---------- Bar chart ---------- */
+
+.history-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 8px;
+  height: 180px;
+}
+
+/* One bar with its number on top and the day underneath */
+.history-bar-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  height: 100%;
+}
+
+.history-bar-value {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* The empty space the bar grows in */
+.history-bar-track {
+  display: flex;
+  align-items: flex-end;
+  flex: 1;
+  width: 100%;
+  max-width: 36px;
+  border-radius: 10px;
+  background-color: #d5e2f7;
+  overflow: hidden;
+}
+
+/* The light blue bar, same color as "+ 1 glass" */
+.history-bar {
+  width: 100%;
+  border-radius: 10px;
+  background-color: #6db6ff;
+}
+
+.history-bar-label {
+  font-size: 13px;
+  color: #3f6fb8;
+}
+
+/* ---------- Your days ---------- */
+
+/* "Your days" on the left, the two buttons on the right */
+.history-list-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.history-list-top .history-heading {
+  margin: 0;
+}
+
+.history-tabs {
+  display: flex;
+  gap: 8px;
+}
+
+/* "Last 7 days" and "All time" */
+.history-tab {
+  padding: 10px 20px;
+  border: 2px solid #6db6ff;
+  border-radius: 16px;
+  background: none;
+  color: #eaf2ff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.history-tab:hover {
+  background-color: rgba(109, 182, 255, 0.15);
+}
+
+/* The chosen button is filled with blue */
+.history-tab.selected {
+  background-color: #6db6ff;
+  color: #1a2447;
+}
+
+.history-all-average {
+  margin: 0 0 20px;
+  font-size: 16px;
+  color: #eaf2ff;
+}
+
+/* The list of days, one card per day */
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Date, water, sleep, mood and delete in one row */
+.history-day {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 32px;
+}
+
+.history-day-date {
+  flex: 1;
+  min-width: 120px;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.history-day-value {
+  min-width: 80px;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* Delete: a quiet outlined button, so it is not clicked by mistake */
+.history-delete {
+  padding: 8px 18px;
+  border: 2px solid #c9d6ea;
+  border-radius: 12px;
+  background: none;
+  color: #7a88a8;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.history-delete:hover {
+  border-color: #d64545;
+  color: #d64545;
+}
+
+/* "Nothing logged yet" */
+.history-empty {
+  text-align: center;
+  font-size: 18px;
+}
+
+.history-empty p {
+  margin: 0 0 16px;
+}
+
+.history-link {
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 16px;
+  background-color: #6db6ff;
+  color: #1a2447;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Smaller sizes on phones */
+@media (max-width: 600px) {
+  .history-page {
+    padding: 32px 16px;
+  }
+
+  .history-title {
+    margin-bottom: 32px;
+    font-size: 28px;
+  }
+
+  .history-big {
+    font-size: 32px;
+  }
+
+  .history-day {
+    gap: 12px 20px;
+  }
+
+  /* On phones the date gets its own row, and Delete goes to the right */
+  .history-day-date {
+    flex-basis: 100%;
+  }
+
+  .history-delete {
+    margin-left: auto;
+  }
+}
