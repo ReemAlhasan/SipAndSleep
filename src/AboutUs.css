@@ -1,12 +1,12 @@
-/* Covers the whole screen and darkens whatever page is behind it */
+/* Covers the whole screen and darkens whatever page is behind it (navy instead of black) */
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.6);
+  background-color: rgba(22, 27, 51, 0.75);
   z-index: 100;
 }
 
-/* The white box, placed in the middle of the screen on top of the dark background */
+/* The light card, placed in the middle of the screen on top of the dark background */
 .modal-box {
   position: fixed;
   top: 50%;
@@ -15,55 +15,81 @@
   z-index: 101;
   width: 620px;
   max-width: calc(100% - 32px);
+  max-height: calc(100% - 32px);
+  overflow-y: auto; /* scroll inside the card if the screen is too short */
   box-sizing: border-box;
   padding: 40px;
-  background-color: #ffffff;
-  border-radius: 16px;
+  background-color: #eaf2ff;
+  border-radius: 28px;
+  box-shadow: 0 0 40px rgba(109, 182, 255, 0.35); /* soft blue glow */
+  color: #1a2447;
+  font-family: 'Lexend', system-ui, sans-serif;
 }
 
+/* "About Sip & Sleep" in the wide heading font */
 .modal-box h2 {
   margin: 0 0 24px;
-  font-size: 36px;
-  font-weight: 700;
+  padding-right: 56px; /* room for the X button */
+  font-family: 'Unbounded', 'Lexend', sans-serif;
+  font-size: 30px;
+  font-weight: 800;
+  font-style: italic;
+  color: #2a3768;
 }
 
+/* Small spaced-out capitals, like "MOOD" and "COLORS" on the moodboard */
 .modal-box h3 {
-  margin: 0 0 16px;
-  font-size: 24px;
+  margin: 0 0 12px;
+  font-size: 15px;
   font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #3f6fb8;
 }
 
 .modal-box p {
   margin: 0 0 24px;
-  font-size: 18px;
-  line-height: 1.55;
+  font-size: 17px;
+  line-height: 1.6;
 }
 
-/* The X in the top right corner */
+/* The X in the top right corner, round like the mood buttons */
 .modal-x {
   position: absolute;
-  top: 38px;
-  right: 38px;
-  width: 40px;
-  height: 40px;
-  border: 1px solid #000000;
-  border-radius: 4px;
+  top: 34px;
+  right: 34px;
+  width: 44px;
+  height: 44px;
+  border: 2px solid #6db6ff;
+  border-radius: 50%;
   background-color: #ffffff;
+  color: #2a3768;
   font-family: inherit;
-  font-size: 18px;
+  font-size: 16px;
+  font-weight: 700;
   cursor: pointer;
 }
 
-/* The dark "Got it" button, pushed to the right */
+.modal-x:hover {
+  background-color: #6db6ff;
+  color: #ffffff;
+}
+
+/* The light blue "Got it" button, like "+ 1 glass" on the moodboard */
 .modal-got-it {
   display: block;
   margin-left: auto;
   padding: 14px 54px;
   border: none;
-  border-radius: 10px;
-  background-color: #333333;
-  color: #ffffff;
+  border-radius: 14px;
+  background-color: #6db6ff;
+  color: #1a2447;
   font-family: inherit;
   font-size: 18px;
+  font-weight: 600;
   cursor: pointer;
+}
+
+.modal-got-it:hover {
+  background-color: #8cc6ff;
 }
