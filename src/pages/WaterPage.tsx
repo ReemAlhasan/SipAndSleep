@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
+import "./WaterPage.css";
 
 function WaterPage() {
   // Track the number of water glasses
@@ -24,50 +25,68 @@ function WaterPage() {
   }
 
   return (
-    <main>
-      <Link to="/">← Back To Home</Link>
+    <section className="water-page">
+      <div className="water-content">
+        <Link to="/" className="water-back">
+          ← Back To Home
+        </Link>
 
-      <h1>Water Today</h1>
+        <h1>Water Today</h1>
 
-      <h2>
-        {glasses} glasses · {liters} liter
-      </h2>
+        <div className="water-card">
+          <h2 aria-live="polite">
+            {glasses} glasses · {liters} liter
+          </h2>
 
-      {/* Display one icon per glass */}
-      <div>
-        {Array.from({ length: glasses }).map((_, index) => (
-          <span key={index}>🥛</span>
-        ))}
+          {/* Display one icon per glass */}
+          <div className="water-glasses" aria-hidden="true">
+            {Array.from({ length: glasses }).map((_, index) => (
+              <span key={index} className="water-glass" />
+            ))}
+          </div>
+
+          {/* Buttons to update water intake */}
+          <div className="water-actions">
+            <button
+              className="water-button water-remove"
+              onClick={removeGlass}
+              disabled={glasses === 0}
+            >
+              - 1 glass
+            </button>
+
+            <button className="water-button water-add" onClick={addGlass}>
+              + 1 glass
+            </button>
+          </div>
+
+          <p className="water-info">One glass = 250 ml</p>
+        </div>
+
+        {/* Show confirmation after an update */}
+        {message && (
+          <section className="water-feedback" role="status">
+            <h3>✓ Updated!</h3>
+
+            <p>
+              {message} Today: {glasses} glasses - {liters} liter.
+            </p>
+
+            <button
+              className="water-button water-remove"
+              onClick={removeGlass}
+              disabled={glasses === 0}
+            >
+              - 1 glass
+            </button>
+
+            <Link to="/" className="water-back">
+              Back to Home
+            </Link>
+          </section>
+        )}
       </div>
-
-      {/* Buttons to update water intake */}
-      <div>
-        <button onClick={removeGlass} disabled={glasses === 0}>
-          - 1 glass
-        </button>
-
-        <button onClick={addGlass}>+ 1 glass</button>
-      </div>
-
-      <p>One glass = 250 ml</p>
-
-      {/* Show confirmation after an update */}
-      {message && (
-        <section>
-          <h3>✓ Saved!</h3>
-
-          <p>
-            {message} Today: {glasses} glasses - {liters} liter.
-          </p>
-
-          <button onClick={removeGlass} disabled={glasses === 0}>
-            - 1 glass
-          </button>
-
-          <Link to="/">Back to Home</Link>
-        </section>
-      )}
-    </main>
+    </section>
   );
 }
 
