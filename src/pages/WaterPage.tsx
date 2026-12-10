@@ -1,10 +1,15 @@
 import { useEffect, useState } from "react";
 import { getToday, saveEntry } from "../services/entries";
 import { PageHeader, GlowButton, SavedMessage } from "../components/Shared";
+import WaterGlass from "../components/WaterGlass";
+import ExtraBadge from "../components/ExtraBadge";
 import "./WaterPage.css";
 
 // The daily goal: 8 glasses = 2 liters (1 glass = 250 ml)
 const GOAL = 8;
+
+// One number for each glass on the shelf (8 glasses)
+const GLASS_SLOTS = [0, 1, 2, 3, 4, 5, 6, 7];
 
 function WaterPage() {
   // Glasses today. Starts at 0, then the real number is loaded.
@@ -31,6 +36,8 @@ function WaterPage() {
   // Glasses left until the goal, and glasses over the goal
   const glassesLeft = Math.max(GOAL - glasses, 0);
   const extraGlasses = Math.max(glasses - GOAL, 0);
+  // true when the goal (8 glasses) is reached
+  const goalReached = glasses >= GOAL;
 
   // The small text under the big number
   let goalText = glassesLeft + " to go to your 2 L goal";
@@ -82,11 +89,31 @@ function WaterPage() {
           color="water"
         />
 
-        {/* Step 3: the 8 glasses on the shelf come here */}
+        {/* NEW: the 8 glasses standing on a glowing shelf */}
+        <div className="water-shelf-area">
+          <div className="water-glasses">
+            {GLASS_SLOTS.map((slot) => (
+              <WaterGlass
+                key={slot}
+                filled={slot < glasses}
+                isNext={slot === glasses}
+                goalReached={goalReached}
+                onAdd={addGlass}
+              />
+            ))}
+            {extraGlasses > 0 && <ExtraBadge count={extraGlasses} />}
+          </div>
+          <div
+            className={
+              goalReached ? "water-shelf water-shelf-glow" : "water-shelf"
+            }
+          ></div>
+        </div>
 
         <p className="water-caption">
           <span className="water-accent">1 glass = 250 ml</span> · goal: 8
           glasses (2 L)
+          {!goalReached && " · tap the glowing glass to add"}
         </p>
 
         {/* The number on the left, + and − on the right */}

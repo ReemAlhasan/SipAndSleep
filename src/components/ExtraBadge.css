@@ -1,0 +1,46 @@
+/* The "+N extra" bubble: a 3D blue button-look with a glow */
+.extra-badge {
+  align-self: center; /* in the middle of the glasses' height */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, #d6eeff -30%, #4fb3ff 45%, #1f7fd1 100%);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.45),
+    0 5px 0 #1f7fd1,
+    0 0 24px rgba(79, 179, 255, 0.7);
+  color: #ffffff;
+  font-weight: 700;
+  animation: extra-badge-pop 0.45s ease-out; /* pops in when it appears */
+}
+
+.extra-badge-number {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.extra-badge-text {
+  font-size: 12px;
+}
+
+/* Small → a bit too big → normal = a "pop" */
+@keyframes extra-badge-pop {
+  0% {
+    transform: scale(0.6);
+  }
+  60% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .extra-badge {
+    animation: none;
+  }
+}

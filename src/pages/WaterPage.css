@@ -123,3 +123,40 @@
   font-size: 14px;
   color: #9fb3d9;
 }
+
+/* ---------- NEW: the shelf with the 8 glasses ---------- */
+.water-shelf-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* The glasses in a row, standing on the shelf.
+   flex-wrap = on a phone they go onto two rows. */
+.water-glasses {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 26px;
+  padding: 0 24px;
+}
+
+/* The shelf: a glowing blue bar with a 3D edge underneath */
+.water-shelf {
+  width: 100%;
+  height: 12px;
+  margin-top: 2px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #a9d8ff, #4fb3ff 50%, #1f7fd1);
+  box-shadow:
+    0 6px 0 #17508f,
+    0 0 14px rgba(79, 179, 255, 0.8);
+}
+
+/* NEW: the shelf shines brighter when the goal is reached */
+.water-shelf-glow {
+  box-shadow:
+    0 6px 0 #17508f,
+    0 0 40px rgba(79, 179, 255, 0.9);
+}

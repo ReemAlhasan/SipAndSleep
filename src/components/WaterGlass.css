@@ -1,0 +1,142 @@
+/* ---------- One glass ----------
+   Straight sides, open at the top (no top border),
+   tilted a little backwards so it looks 3D. */
+.water-glass {
+  position: relative;
+  width: 92px;
+  height: 128px;
+  box-sizing: border-box;
+  border: 3px solid rgba(234, 242, 255, 0.85);
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+  overflow: hidden; /* the water stays inside the glass */
+  transform: perspective(260px) rotateX(-14deg);
+  /* light at the edges, clearer in the middle = looks like glass */
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.14),
+    rgba(255, 255, 255, 0.03) 45%,
+    rgba(255, 255, 255, 0.1)
+  );
+}
+
+/* The water: fills 80% of the glass from the bottom */
+.water-glass-water {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 80%;
+  background: linear-gradient(180deg, #6db6ff, #1f7fd1);
+}
+
+/* A thin white line on the left = the shine on the glass */
+.water-glass-shine {
+  position: absolute;
+  top: 10px;
+  bottom: 12px;
+  left: 9px;
+  width: 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* ---------- The next empty glass (a button) ----------
+   Dashed blue edge with a "+" inside */
+.water-glass-next {
+  padding: 0;
+  border: 3px dashed #4fb3ff;
+  border-top: none;
+  background: rgba(79, 179, 255, 0.08);
+  color: #4fb3ff;
+  font-family: inherit;
+  font-size: 30px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ---------- NEW: the next glass glows, so you see you can tap it ---------- */
+.water-glass-next {
+  animation: water-glass-pulse 2s ease-in-out infinite;
+  transition: transform 0.15s;
+}
+
+/* Lifts a little when the mouse is over it (keeps the 3D tilt) */
+.water-glass-next:hover {
+  transform: perspective(260px) rotateX(-14deg) translateY(-4px);
+}
+
+/* Keyboard users can see where they are */
+.water-glass-next:focus-visible {
+  outline: 3px solid #eaf2ff;
+  outline-offset: 4px;
+}
+
+/* The glow: off → bright → off, again and again */
+@keyframes water-glass-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 rgba(79, 179, 255, 0);
+  }
+  50% {
+    box-shadow: 0 0 22px 4px rgba(79, 179, 255, 0.75);
+  }
+}
+
+/* No moving glow for people who turned off animations */
+@media (prefers-reduced-motion: reduce) {
+  .water-glass-next {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* ---------- NEW: the wave on top of the water ---------- */
+.water-glass-wave {
+  position: absolute;
+  left: 0;
+  top: -7px; /* sticks up a little above the water */
+  width: 200%; /* twice as wide as the glass */
+  height: 10px;
+  fill: #6db6ff; /* same blue as the top of the water */
+  animation: water-glass-wave 3s linear infinite;
+}
+
+/* Slide half its width to the left, then start again.
+   The wave repeats, so you never see the jump. */
+@keyframes water-glass-wave {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .water-glass-wave {
+    animation: none;
+  }
+}
+
+/* ---------- NEW: every glass glows when the goal (8) is reached ---------- */
+.water-glass-glow {
+  animation: water-glass-goal 3s ease-in-out infinite;
+}
+
+/* A soft blue glow that grows and shrinks */
+@keyframes water-glass-goal {
+  0%,
+  100% {
+    box-shadow: 0 0 14px 2px rgba(79, 179, 255, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 32px 8px rgba(79, 179, 255, 0.95);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .water-glass-glow {
+    animation: none;
+  }
+}
