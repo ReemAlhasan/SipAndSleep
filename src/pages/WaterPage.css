@@ -1,0 +1,162 @@
+/* ---------- The page: the same night sky and waves as Home ----------
+   Two backgrounds on top of each other:
+   1) the waves picture, repeated sideways along the bottom
+   2) the dark blue gradient behind everything */
+.water-page {
+  min-height: calc(100vh - 79px); /* full screen minus the menu */
+  box-sizing: border-box;
+  padding: 40px 64px 180px; /* extra space at the bottom for the waves */
+  background-color: #1b2340;
+  background-image:
+    url("../assets/waves.svg"),
+    linear-gradient(180deg, #141a33 0%, #1f2a55 60%, #22396e 100%);
+  background-repeat: repeat-x, no-repeat;
+  background-position:
+    0 100%,
+    top;
+  background-size:
+    1280px 140px,
+    100% 100%;
+  color: #eaf2ff;
+  font-family: "Lexend", system-ui, sans-serif;
+  animation: water-waves 6s linear infinite;
+}
+
+/* The waves slide one picture-width to the left, then start again.
+   Because the picture repeats, you never see the jump. */
+@keyframes water-waves {
+  from {
+    background-position:
+      0 100%,
+      top;
+  }
+  to {
+    background-position:
+      -1280px 100%,
+      top;
+  }
+}
+
+/* Everything in one centred column */
+.water-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* "1 glass = 250 ml · goal: 8 glasses (2 L)" */
+.water-caption {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: 1px;
+  color: #9fb3d9;
+}
+
+/* Blue accent text: the page's colour, only on small things */
+.water-accent {
+  color: #4fb3ff;
+  font-weight: 700;
+}
+
+/* The number on the left, the buttons on the right.
+   flex-wrap = on a phone they go under each other. */
+.water-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 24px 44px;
+}
+
+.water-count {
+  margin: 0;
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.water-count-small {
+  font-size: 22px;
+  font-weight: 500;
+  color: #c9d6f2;
+}
+
+.water-goal {
+  margin: 6px 0 0;
+  font-size: 17px;
+  color: #c9d6f2;
+}
+
+.water-buttons {
+  display: flex;
+  gap: 16px;
+}
+
+.water-error {
+  margin: 0;
+  color: #ffb4b4;
+  font-weight: 600;
+}
+
+/* Inclusive design: no moving waves for people who turned off animations */
+@media (prefers-reduced-motion: reduce) {
+  .water-page {
+    animation: none;
+  }
+}
+
+/* ---------- NEW: the save area, centred at the very end ---------- */
+.water-save-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* Small text while there are changes that are not saved yet */
+.water-unsaved {
+  margin: 0;
+  font-size: 14px;
+  color: #9fb3d9;
+}
+
+/* ---------- NEW: the shelf with the 8 glasses ---------- */
+.water-shelf-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* The glasses in a row, standing on the shelf.
+   flex-wrap = on a phone they go onto two rows. */
+.water-glasses {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 26px;
+  padding: 0 24px;
+}
+
+/* The shelf: a glowing blue bar with a 3D edge underneath */
+.water-shelf {
+  width: 100%;
+  height: 12px;
+  margin-top: 2px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #a9d8ff, #4fb3ff 50%, #1f7fd1);
+  box-shadow:
+    0 6px 0 #17508f,
+    0 0 14px rgba(79, 179, 255, 0.8);
+}
+
+/* NEW: the shelf shines brighter when the goal is reached */
+.water-shelf-glow {
+  box-shadow:
+    0 6px 0 #17508f,
+    0 0 40px rgba(79, 179, 255, 0.9);
+}
