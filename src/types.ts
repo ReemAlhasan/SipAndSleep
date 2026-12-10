@@ -8,3 +8,6 @@ export type DayEntry = {
   mood: number; // mood from 1 to 5
   note: string; // short note about the day
 };
+
+// NEW: the three page colours (blue Water, purple Sleep, gold Mood)
+export type AccentColor = "water" | "sleep" | "mood";

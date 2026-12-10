@@ -1,92 +1,143 @@
-import { useState } from "react";
-import { Link } from "react-router";
+import { useEffect, useState } from "react";
+import { getToday, saveEntry } from "../services/entries";
+import { PageHeader, GlowButton, SavedMessage } from "../components/Shared";
 import "./WaterPage.css";
 
-function WaterPage() {
-  // Track the number of water glasses
-  const [glasses, setGlasses] = useState(4);
-  const [message, setMessage] = useState("");
+// The daily goal: 8 glasses = 2 liters (1 glass = 250 ml)
+const GOAL = 8;
 
-  // Convert glasses to liters (250 ml per glass)
+function WaterPage() {
+  // Glasses today. Starts at 0, then the real number is loaded.
+  const [glasses, setGlasses] = useState(0);
+  // NEW: true when + or − was pressed but "Save" not yet
+  const [hasChanges, setHasChanges] = useState(false);
+  // NEW: true right after a successful save (shows "✓ Saved")
+  const [isSaved, setIsSaved] = useState(false);
+  // Text shown if saving fails
+  const [errorMessage, setErrorMessage] = useState("");
+
+  // When the page opens, show today's saved glasses
+  useEffect(() => {
+    async function loadToday() {
+      const today = await getToday();
+      setGlasses(today.water);
+    }
+    loadToday();
+  }, []);
+
+  // 1 glass = 250 ml = 0.25 liters
   const liters = glasses * 0.25;
+
+  // Glasses left until the goal, and glasses over the goal
+  const glassesLeft = Math.max(GOAL - glasses, 0);
+  const extraGlasses = Math.max(glasses - GOAL, 0);
+
+  // The small text under the big number
+  let goalText = glassesLeft + " to go to your 2 L goal";
+  if (glassesLeft === 0 && extraGlasses === 0) {
+    goalText = "goal reached, well done!";
+  } else if (glassesLeft === 0) {
+    goalText = "goal reached + " + extraGlasses + " extra!";
+  }
+
+  // NEW: + and − only change the number on the screen.
+  // Nothing is saved until the user presses "Save water".
+  function changeGlasses(newTotal: number) {
+    setGlasses(newTotal);
+    setHasChanges(true);
+    setIsSaved(false);
+  }
 
   // Add one glass
   function addGlass() {
-    setGlasses(glasses + 1);
-    setMessage("1 glass (250 ml) added.");
+    changeGlasses(glasses + 1);
   }
 
-  // Remove one glass
+  // Remove one glass (never below 0)
   function removeGlass() {
     if (glasses > 0) {
-      setGlasses(glasses - 1);
-      setMessage("1 glass (250 ml) removed.");
+      changeGlasses(glasses - 1);
+    }
+  }
+
+  // NEW: save today's total when the user presses "Save water"
+  async function saveWater() {
+    setErrorMessage("");
+    try {
+      await saveEntry({ water: glasses });
+      setHasChanges(false);
+      setIsSaved(true);
+    } catch {
+      setErrorMessage("Could not save. Please try again.");
     }
   }
 
   return (
-    <section className="water-page">
+    <div className="water-page">
       <div className="water-content">
-        <Link to="/" className="water-back">
-          ← Back To Home
-        </Link>
+        {/* NEW: the label and the question come from PageHeader */}
+        <PageHeader
+          label="WATER"
+          question="How much have you sipped today?"
+          color="water"
+        />
 
-        <h1>Water Today</h1>
+        {/* Step 3: the 8 glasses on the shelf come here */}
 
-        <div className="water-card">
-          <h2 aria-live="polite">
-            {glasses} glasses · {liters} liter
-          </h2>
+        <p className="water-caption">
+          <span className="water-accent">1 glass = 250 ml</span> · goal: 8
+          glasses (2 L)
+        </p>
 
-          {/* Display one icon per glass */}
-          <div className="water-glasses" aria-hidden="true">
-            {Array.from({ length: glasses }).map((_, index) => (
-              <span key={index} className="water-glass" />
-            ))}
+        {/* The number on the left, + and − on the right */}
+        <div className="water-bottom">
+          <div>
+            <p className="water-count" aria-live="polite">
+              {glasses} <span className="water-count-small">glasses today</span>
+            </p>
+            <p className="water-goal">
+              <span className="water-accent">{liters} L</span> · {goalText}
+            </p>
           </div>
 
-          {/* Buttons to update water intake */}
-          <div className="water-actions">
-            <button
-              className="water-button water-remove"
+          <div className="water-buttons">
+            <GlowButton
+              color="water"
+              variant="outline"
               onClick={removeGlass}
               disabled={glasses === 0}
             >
-              - 1 glass
-            </button>
-
-            <button className="water-button water-add" onClick={addGlass}>
+              − 1 glass
+            </GlowButton>
+            <GlowButton color="water" onClick={addGlass}>
               + 1 glass
-            </button>
+            </GlowButton>
           </div>
-
-          <p className="water-info">One glass = 250 ml</p>
         </div>
 
-        {/* Show confirmation after an update */}
-        {message && (
-          <section className="water-feedback" role="status">
-            <h3>✓ Updated!</h3>
+        {/* NEW: the save button, centred at the very end (same on every page) */}
+        <div className="water-save-area">
+          <GlowButton
+            color="water"
+            onClick={saveWater}
+            disabled={!hasChanges}
+            pulse={hasChanges}
+          >
+            Save water
+          </GlowButton>
 
-            <p>
-              {message} Today: {glasses} glasses - {liters} liter.
+          {hasChanges && <p className="water-unsaved">Not saved yet</p>}
+
+          {isSaved && <SavedMessage color="water" />}
+
+          {errorMessage && (
+            <p className="water-error" role="alert">
+              {errorMessage}
             </p>
-
-            <button
-              className="water-button water-remove"
-              onClick={removeGlass}
-              disabled={glasses === 0}
-            >
-              - 1 glass
-            </button>
-
-            <Link to="/" className="water-back">
-              Back to Home
-            </Link>
-          </section>
-        )}
+          )}
+        </div>
       </div>
-    </section>
+    </div>
   );
 }
 
