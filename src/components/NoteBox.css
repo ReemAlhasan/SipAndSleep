@@ -1,0 +1,86 @@
+/* ---------- NoteBox: a journal note in gold ---------- */
+.note-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 620px;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 22px 28px;
+  border-radius: 24px;
+  border: 1px solid rgba(245, 189, 79, 0.25);
+  background: rgba(20, 26, 51, 0.55);
+}
+
+/* "NOTE ABOUT YOUR DAY" with a small pen icon in front */
+.note-box-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #f5bd4f; /* gold = the Mood colour */
+}
+
+.note-box-label svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: #f5bd4f;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The text box: thin lines like in a notebook */
+.note-box-text {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 16px;
+  border: 1.5px solid rgba(245, 189, 79, 0.35);
+  border-radius: 16px;
+  /* a thin line every 32px = the notebook lines */
+  background:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0,
+      transparent 31px,
+      rgba(234, 242, 255, 0.1) 31px,
+      rgba(234, 242, 255, 0.1) 32px
+    ),
+    rgba(234, 242, 255, 0.05);
+  color: #eaf2ff;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 32px; /* the same as the lines, so text sits on them */
+  resize: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.note-box-text::placeholder {
+  color: #9fb3d9;
+}
+
+/* Gold glow while you write */
+.note-box-text:focus {
+  outline: none;
+  border-color: #f5bd4f;
+  box-shadow: 0 0 18px rgba(245, 189, 79, 0.45);
+}
+
+/* "12 / 300" on the right */
+.note-box-count {
+  margin: 0;
+  text-align: right;
+  font-size: 13px;
+  color: #9fb3d9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .note-box-text {
+    transition: none;
+  }
+}
