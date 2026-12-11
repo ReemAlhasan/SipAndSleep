@@ -31,7 +31,17 @@ function Navbar() {
           <AboutUsModal />
         </li>
         <li>
-          <button type="button" onClick={handleLogOut}>
+          {/* NEW: a door-with-arrow icon and a thin frame, so Log out is easy to find */}
+          <button
+            type="button"
+            className="navbar-logout"
+            onClick={handleLogOut}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <path d="M16 17l5-5-5-5" />
+              <path d="M21 12H9" />
+            </svg>
             Log out
           </button>
         </li>

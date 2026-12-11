@@ -1,7 +1,7 @@
 /* Fonts from the moodboard look:
    Unbounded = the wide, heavy heading font
    Lexend    = the rounded text font on the cards */
-@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Unbounded:wght@800&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Unbounded:wght@800&display=swap");
 
 /* The whole bar: logo on the left, links on the right */
 .navbar {
@@ -10,7 +10,7 @@
   align-items: center;
   padding: 20px 64px;
   background-color: #161b33; /* darkest navy from the moodboard */
-  font-family: 'Lexend', system-ui, sans-serif;
+  font-family: "Lexend", system-ui, sans-serif;
 }
 
 /* "SIP & SLEEP", in capitals with a soft blue glow like the logo */
@@ -63,6 +63,32 @@
   text-decoration: underline;
   text-underline-offset: 6px;
   text-decoration-thickness: 2px;
+}
+
+/* NEW: Log out gets a thin round frame and an icon, so it is easy to find */
+.navbar-links .navbar-logout {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1.5px solid rgba(234, 242, 255, 0.35);
+  border-radius: 999px;
+}
+
+/* The door icon: drawn with lines in the same colour as the text */
+.navbar-logout svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor; /* follows the text colour, also on hover */
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Hover: the frame turns light blue too */
+.navbar-links .navbar-logout:hover {
+  border-color: #6db6ff;
 }
 
 /* On phones: logo on top, links underneath */
