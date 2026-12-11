@@ -5,8 +5,8 @@ import type { DayEntry } from "../types"; // NEW
 import "./TodayPage.css";
 
 const moods = [
-  { emoji: "😞", label: "Bad" },
-  { emoji: "😕", label: "Meh" },
+  { emoji: "😞", label: "Terrible" },
+  { emoji: "😕", label: "Bad" },
   { emoji: "😐", label: "Okay" },
   { emoji: "🙂", label: "Good" },
   { emoji: "😄", label: "Great" },
