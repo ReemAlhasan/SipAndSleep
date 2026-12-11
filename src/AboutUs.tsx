@@ -22,18 +22,18 @@ function AboutUsModal() {
 
             <h2>About Sip &amp; Sleep</h2>
 
-            <h3>Header 1</h3>
+            <h3>What is Sip &amp; Sleep?</h3>
             <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
-              eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
-              enim ad minim veniam, quis nostrud exercitation ullamco laboris.
+              Sip &amp; Sleep helps you keep track of three simple habits: how
+              much water you drink, how you sleep and how you feel. Logging
+              your day takes less than a minute.
             </p>
 
-            <h3>Header 2</h3>
+           <h3>How to use it</h3>
             <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
-              eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
-              enim ad minim veniam, quis nostrud exercitation ullamco laboris.
+              Start on Home and log your water, sleep and mood. Today&apos;s
+              Summary shows how your day is going, and History shows your last
+              days, your averages and how they change over the week.
             </p>
 
             <button className="modal-got-it" onClick={() => setIsOpen(false)}>
