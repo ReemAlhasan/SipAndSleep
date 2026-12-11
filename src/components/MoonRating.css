@@ -1,0 +1,83 @@
+/* ---------- MoonRating: 5 moons + the word under them ---------- */
+.moon-rating {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.moon-row {
+  display: flex;
+  gap: 4px;
+}
+
+/* One moon: a button with no background, just the moon shape */
+.moon {
+  padding: 4px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+/* Lifts and grows a little when the mouse is over it */
+.moon:hover {
+  transform: translateY(-3px) scale(1.08);
+}
+
+.moon:focus-visible {
+  outline: 3px solid #eaf2ff;
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+
+/* A moon that is not chosen: only a thin outline */
+.moon svg {
+  display: block;
+  width: 46px;
+  height: 46px;
+  fill: none;
+  stroke: rgba(234, 242, 255, 0.5);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+/* A chosen moon: filled, light purple, glowing, and it pops */
+.moon-lit svg {
+  fill: #e6e1ff;
+  stroke: #c9bfff;
+  filter: drop-shadow(0 0 8px #8b7cf6);
+  animation: moon-pop 0.45s ease-out;
+}
+
+/* The word: Terrible, Bad, Okay, Good or Great */
+.moon-word {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: #ece8ff;
+  text-shadow: 0 0 14px #8b7cf6;
+  animation: moon-pop 0.45s ease-out;
+}
+
+/* Small → a bit too big → normal = a "pop" */
+@keyframes moon-pop {
+  0% {
+    transform: scale(0.6);
+  }
+  60% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moon,
+  .moon-lit svg,
+  .moon-word {
+    animation: none;
+    transition: none;
+  }
+}
