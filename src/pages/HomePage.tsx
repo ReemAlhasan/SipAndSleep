@@ -8,7 +8,7 @@ import smileIcon from "../assets/smile.svg";
 import "./HomePage.css";
 
 // NEW: same words as on the Mood page, from score 1 to 5
-const moodWords = ["Bad", "Meh", "Okay", "Good", "Great"];
+const moodWords = ["Terrible", "Bad", "Okay", "Good", "Great"];
 
 // Functions that turn the data into the text on the cards
 function waterText(glasses: number): string {

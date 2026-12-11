@@ -1,174 +1,119 @@
-/* The navy background covers the whole page under the navbar */
+/* Styles for the Mood page. All class names start with "mood-"
+   so they don't affect the other pages. */
+
+/* ---------- The page: the same night sky as Home ---------- */
 .mood-page {
-  min-height: calc(100vh - 79px); /* full screen minus the navbar's height */
+  position: relative; /* so the light can sit at the bottom */
+  min-height: calc(100vh - 79px); /* full screen minus the menu */
   box-sizing: border-box;
-  padding: 56px 64px;
-  background-color: #1a2447;
-  font-family: 'Lexend', system-ui, sans-serif;
-}
-
-/* Big wide italic heading with a blue glow, like "Moodboard" */
-.mood-title {
-  margin: 0 0 48px;
-  text-align: center;
-  font-family: 'Unbounded', 'Lexend', sans-serif;
-  font-size: 48px;
-  font-weight: 800;
-  font-style: italic;
+  padding: 40px 64px 180px; /* space at the bottom for the light */
+  overflow: hidden; /* the blurry glow must not stick out */
+  background: linear-gradient(180deg, #141a33 0%, #1f2a55 60%, #22396e 100%);
   color: #eaf2ff;
-  text-shadow: 0 0 24px rgba(109, 182, 255, 0.7);
+  font-family: "Lexend", system-ui, sans-serif;
 }
 
-/* The light card in the middle of the page */
-.mood-card {
-  max-width: 820px;
+/* Everything in one centred column */
+.mood-content {
+  position: relative; /* stays on top of the light */
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  max-width: 1100px;
   margin: 0 auto;
-  padding: 32px 40px;
-  background-color: #eaf2ff;
-  border-radius: 28px;
-  box-shadow: 0 0 40px rgba(109, 182, 255, 0.25);
 }
 
-/* Small spaced-out "MOOD" at the top of the card */
-.mood-card-label {
-  margin: 0 0 24px;
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: #3f6fb8;
-}
-
-/* The five faces in a row. wrap = they move to a new row on small screens */
-.mood-choices {
+/* The 5 tiles in a row. flex-wrap = on a phone they wrap. */
+.mood-tiles {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-around;
-  gap: 16px;
-  margin-bottom: 40px;
+  justify-content: center;
+  gap: 22px;
+  padding-top: 6px;
 }
 
-/* One choice = a round face with the word underneath */
-.mood-button {
+/* ---------- The save area, centred at the very end (same as Water) ---------- */
+.mood-save-area {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  padding: 0;
-  border: none;
-  background: none;
-  font-family: inherit;
-  font-size: 18px;
-  color: #1a2447;
-  cursor: pointer;
+  margin-top: 8px;
 }
 
-/* The white circle around the face */
-.mood-face {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 90px;
-  height: 90px;
-  border: 2px solid #d5e2f7;
-  border-radius: 50%;
-  background-color: #ffffff;
-  font-size: 46px;
-  filter: grayscale(1); /* makes the emoji grey instead of yellow, like the moodboard */
-}
-
-.mood-button:hover .mood-face {
-  border-color: #6db6ff;
-}
-
-/* The face you've picked turns blue and glows */
-.mood-button.selected .mood-face {
-  border-color: #6db6ff;
-  background-color: #6db6ff;
-  box-shadow: 0 0 20px rgba(109, 182, 255, 0.8);
-  filter: none;
-}
-
-.mood-button.selected {
-  font-weight: 700;
-}
-
-/* "Saved ✓" and the save button side by side, pushed to the right */
-.mood-save {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 24px;
-}
-
-/* Light blue button, like "+ 1 glass" on the moodboard */
-.mood-save-button {
-  padding: 18px 64px;
-  border: none;
-  border-radius: 16px;
-  background-color: #6db6ff;
-  color: #1a2447;
-  font-family: inherit;
-  font-size: 20px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.mood-save-button:hover {
-  background-color: #8cc6ff;
-}
-
-/* Faded out until a mood is picked */
-.mood-save-button:disabled {
-  background-color: #c9d6ea;
-  color: #7a88a8;
-  cursor: not-allowed;
-}
-
-.mood-saved {
+/* Small text while there are changes that are not saved yet */
+.mood-unsaved {
   margin: 0;
-  font-size: 18px;
-  font-weight: 600;
-  color: #3f6fb8;
+  font-size: 14px;
+  color: #9fb3d9;
 }
 
-/* Smaller sizes on phones */
+.mood-error {
+  margin: 0;
+  color: #ffb4b4;
+  font-weight: 600;
+}
+
+/* ---------- The soft white light at the bottom ---------- */
+.mood-light {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 150px;
+  pointer-events: none; /* you can click "through" it */
+}
+
+/* 1) A white fade from nothing (top) to soft white (bottom) */
+.mood-light-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(234, 242, 255, 0.05) 30%,
+    rgba(234, 242, 255, 0.16) 65%,
+    rgba(255, 255, 255, 0.3) 100%
+  );
+  animation: mood-shimmer 4.5s ease-in-out infinite;
+}
+
+/* 2) A big, blurry white glow that breathes a bit later */
+.mood-light-glow {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: -60px;
+  height: 140px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.28);
+  filter: blur(40px);
+  animation: mood-shimmer 4.5s ease-in-out 1.5s infinite;
+}
+
+/* Brighter, then softer, again and again = a shimmer */
+@keyframes mood-shimmer {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mood-light-fade,
+  .mood-light-glow {
+    animation: none;
+  }
+}
+
+/* Smaller side space on phones */
 @media (max-width: 600px) {
   .mood-page {
-    padding: 32px 16px;
-  }
-
-  .mood-title {
-    margin-bottom: 32px;
-    font-size: 30px;
-  }
-
-  .mood-card {
-    padding: 24px 20px;
-  }
-
-  .mood-choices {
-    gap: 8px;
-  }
-
-  .mood-face {
-    width: 52px;
-    height: 52px;
-    font-size: 26px;
-  }
-
-  .mood-button {
-    font-size: 14px;
-  }
-
-  .mood-save {
-    flex-direction: column-reverse;
-    align-items: stretch;
-    text-align: center;
-    gap: 12px;
-  }
-
-  .mood-save-button {
-    padding: 16px;
+    padding: 32px 16px 180px;
   }
 }
