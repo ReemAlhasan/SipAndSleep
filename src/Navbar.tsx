@@ -1,6 +1,7 @@
 import { Link, NavLink } from "react-router";
 import AboutUsModal from "./AboutUs";
 import "./Navbar.css";
+import logo from "./assets/logo.svg";
 import { signOut } from "firebase/auth";
 import { auth } from "./firebase";
 
@@ -12,6 +13,8 @@ function Navbar() {
   return (
     <nav className="navbar">
       <Link to="/" className="navbar-logo">
+        {/* NEW: the logo picture. alt="" because the name is written next to it */}
+        <img className="navbar-logo-img" src={logo} alt="" />
         Sip &amp; Sleep
       </Link>
 

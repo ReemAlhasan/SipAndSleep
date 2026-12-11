@@ -15,6 +15,9 @@
 
 /* "SIP & SLEEP", in capitals with a soft blue glow like the logo */
 .navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 14px; /* space between the logo and the name */
   font-size: 32px;
   font-weight: 700;
   letter-spacing: 1px;
@@ -22,6 +25,12 @@
   color: #eaf2ff;
   text-decoration: none;
   text-shadow: 0 0 16px rgba(109, 182, 255, 0.6);
+}
+
+/* NEW: the logo picture next to the name */
+.navbar-logo-img {
+  width: 52px;
+  height: 52px;
 }
 
 /* The list of links, side by side */
@@ -107,5 +116,10 @@
     flex-wrap: wrap;
     justify-content: center;
     gap: 20px;
+  }
+
+  .navbar-logo-img {
+    width: 40px;
+    height: 40px;
   }
 }
