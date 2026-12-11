@@ -1,12 +1,26 @@
 /* Styles for the Mood page. All class names start with "mood-"
    so they don't affect the other pages. */
 
+/* ---------- NEW: no extra scrolling (the same trick as on Home) ----------
+   The app becomes a column: the menu on top, the page takes the rest.
+   So the page is exactly as tall as the screen, not taller. */
+body:has(.mood-page) #root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+body:has(.mood-page) #root > main {
+  flex: 1;
+  display: flex;
+}
+
 /* ---------- The page: the same night sky as Home ---------- */
 .mood-page {
   position: relative; /* so the light can sit at the bottom */
-  min-height: calc(100vh - 79px); /* full screen minus the menu */
+  flex: 1; /* NEW: fill the space under the menu, no more */
   box-sizing: border-box;
-  padding: 40px 64px 180px; /* space at the bottom for the light */
+  padding: 24px 64px 40px; /* NEW: less empty space at the bottom */
   overflow: hidden; /* the blurry glow must not stick out */
   background: linear-gradient(180deg, #141a33 0%, #1f2a55 60%, #22396e 100%);
   color: #eaf2ff;
@@ -20,7 +34,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 30px;
+  gap: 24px; /* NEW: a bit tighter, so everything fits */
   max-width: 1100px;
   margin: 0 auto;
 }
@@ -104,9 +118,32 @@
   }
 }
 
+/* ---------- NEW: small twinkling stars in the light ---------- */
+.mood-star {
+  position: absolute;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 8px 2px rgba(230, 225, 255, 0.8);
+  animation: mood-twinkle 2.6s ease-in-out infinite;
+}
+
+/* Dim and small → bright and a bit bigger → dim again */
+@keyframes mood-twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mood-light-fade,
-  .mood-light-glow {
+  .mood-light-glow,
+  .mood-star {
     animation: none;
   }
 }
@@ -114,6 +151,6 @@
 /* Smaller side space on phones */
 @media (max-width: 600px) {
   .mood-page {
-    padding: 32px 16px 180px;
+    padding: 24px 16px 40px;
   }
 }

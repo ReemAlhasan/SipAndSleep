@@ -17,6 +17,28 @@ const moods = [
 // The note can be at most 300 letters
 const NOTE_MAX = 300;
 
+// NEW: small stars that twinkle in the white light at the bottom.
+// left = how far from the left (%), bottom = how high (px),
+// size = how big (px), delay = when it starts to twinkle (s)
+const MOOD_STARS = [
+  { left: 11.7, bottom: 109, size: 5, delay: 0.8 },
+  { left: 11.1, bottom: 66, size: 3, delay: 1.8 },
+  { left: 24.4, bottom: 17, size: 3, delay: 2.3 },
+  { left: 26.9, bottom: 69, size: 4, delay: 2.5 },
+  { left: 32.7, bottom: 99, size: 3, delay: 1.5 },
+  { left: 38.2, bottom: 47, size: 3, delay: 0.7 },
+  { left: 42.8, bottom: 71, size: 5, delay: 0.7 },
+  { left: 54.8, bottom: 35, size: 2, delay: 1.6 },
+  { left: 59.1, bottom: 114, size: 3, delay: 1.2 },
+  { left: 62.8, bottom: 51, size: 3, delay: 2.1 },
+  { left: 74.4, bottom: 45, size: 4, delay: 1.3 },
+  { left: 77.7, bottom: 73, size: 3, delay: 1.6 },
+  { left: 78.6, bottom: 83, size: 3, delay: 0.5 },
+  { left: 91.6, bottom: 114, size: 2, delay: 0.0 },
+  { left: 96.5, bottom: 71, size: 4, delay: 0.5 },
+  { left: 96.4, bottom: 98, size: 2, delay: 1.4 },
+];
+
 function MoodPage() {
   // The picked mood's score, 1 to 5. 0 = nothing picked yet.
   const [selectedMood, setSelectedMood] = useState(0);
@@ -117,6 +139,20 @@ function MoodPage() {
       <div className="mood-light" aria-hidden="true">
         <div className="mood-light-fade"></div>
         <div className="mood-light-glow"></div>
+        {/* NEW: the twinkling stars, made with .map() */}
+        {MOOD_STARS.map((star, index) => (
+          <span
+            key={index}
+            className="mood-star"
+            style={{
+              left: star.left + "%",
+              bottom: star.bottom + "px",
+              width: star.size + "px",
+              height: star.size + "px",
+              animationDelay: star.delay + "s",
+            }}
+          ></span>
+        ))}
       </div>
     </div>
   );
