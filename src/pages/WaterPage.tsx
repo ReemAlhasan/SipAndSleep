@@ -1,6 +1,11 @@
 import { useEffect, useState } from "react";
 import { getToday, saveEntry } from "../services/entries";
-import { PageHeader, GlowButton, SavedMessage } from "../components/Shared";
+import {
+  PageHeader,
+  GlowButton,
+  SavedMessage,
+  BackHome,
+} from "../components/Shared";
 import WaterGlass from "../components/WaterGlass";
 import ExtraBadge from "../components/ExtraBadge";
 import "./WaterPage.css";
@@ -81,6 +86,8 @@ function WaterPage() {
 
   return (
     <div className="water-page">
+      {/* NEW: a way back to Home */}
+      <BackHome color="water" />
       <div className="water-content">
         {/* NEW: the label and the question come from PageHeader */}
         <PageHeader

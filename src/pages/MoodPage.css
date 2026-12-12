@@ -70,54 +70,6 @@ body:has(.mood-page) #root > main {
   font-weight: 600;
 }
 
-/* ---------- The soft white light at the bottom ---------- */
-.mood-light {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 150px;
-  pointer-events: none; /* you can click "through" it */
-}
-
-/* 1) A white fade from nothing (top) to soft white (bottom) */
-.mood-light-fade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(234, 242, 255, 0.05) 30%,
-    rgba(234, 242, 255, 0.16) 65%,
-    rgba(255, 255, 255, 0.3) 100%
-  );
-  animation: mood-shimmer 4.5s ease-in-out infinite;
-}
-
-/* 2) A big, blurry white glow that breathes a bit later */
-.mood-light-glow {
-  position: absolute;
-  left: 10%;
-  right: 10%;
-  bottom: -60px;
-  height: 140px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.28);
-  filter: blur(40px);
-  animation: mood-shimmer 4.5s ease-in-out 1.5s infinite;
-}
-
-/* Brighter, then softer, again and again = a shimmer */
-@keyframes mood-shimmer {
-  0%,
-  100% {
-    opacity: 0.7;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
 /* ---------- NEW: small twinkling stars in the light ---------- */
 .mood-star {
   position: absolute;

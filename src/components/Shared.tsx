@@ -1,6 +1,7 @@
 // Shared components: small building blocks used on the Water, Sleep and Mood pages.
 // Each one is written once here and used on several pages with different props.
 import type { ReactNode } from "react";
+import { Link } from "react-router";
 import type { AccentColor } from "../types";
 import "./Shared.css";
 
@@ -76,5 +77,24 @@ export function SavedMessage({ color }: SavedMessageProps) {
     <p className={"saved-message saved-message-" + color} role="status">
       ✓ Saved
     </p>
+  );
+}
+
+// ---------- 4. BackHome: a small "← Home" pill at the top of a page ----------
+
+interface BackHomeProps {
+  color: AccentColor; // "water", "sleep" or "mood": the glow on hover
+}
+
+// A Link (not a button), because it takes you to another page
+export function BackHome({ color }: BackHomeProps) {
+  return (
+    <Link to="/" className={"back-home back-home-" + color}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M19 12H5" />
+        <path d="M12 19l-7-7 7-7" />
+      </svg>
+      Back to Home
+    </Link>
   );
 }

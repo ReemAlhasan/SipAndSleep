@@ -9,6 +9,12 @@ import {
 } from "firebase/auth";
 import { FirebaseError } from "firebase/app";
 import { auth } from "../firebase";
+import { FairyLights } from "../components/Decorations";
+import logo from "../assets/logo.svg";
+import waterIcon from "../assets/water.svg";
+import moonIcon from "../assets/moon.svg";
+import smileIcon from "../assets/smile.svg";
+import "./LoginPage.css";
 
 // Turn Firebase's error codes into friendly messages
 function getErrorMessage(error: unknown): string {
@@ -55,8 +61,9 @@ function LoginPage() {
     setIsWaiting(false);
   }
 
-  function switchMode() {
-    setIsNewUser(!isNewUser);
+  // NEW: the two tabs at the top of the form
+  function chooseTab(newUser: boolean) {
+    setIsNewUser(newUser);
     setErrorMessage("");
   }
 
@@ -67,28 +74,90 @@ function LoginPage() {
 
   return (
     <main className="login-page">
-      <h1>Sip &amp; Sleep</h1>
-      <p>Drink well. Sleep well. Feel well.</p>
+      {/* ---------- Left: what the app is ---------- */}
+      <div className="login-intro">
+        <div className="login-brand">
+          <img className="login-logo" src={logo} alt="" />
+          <p className="login-name">SIP &amp; SLEEP</p>
+        </div>
 
-      <h2>{isNewUser ? "Create an account" : "Log in"}</h2>
+        <h1 className="login-headline">Your day, in three small taps.</h1>
 
-      <form onSubmit={handleSubmit}>
-        <div>
+        <ul className="login-pills">
+          <li>
+            <span className="login-pill-icon login-pill-water">
+              <img src={waterIcon} alt="" />
+            </span>
+            <span>
+              <strong>Water</strong> · glasses on a shelf
+            </span>
+          </li>
+          <li>
+            <span className="login-pill-icon login-pill-sleep">
+              <img src={moonIcon} alt="" />
+            </span>
+            <span>
+              <strong>Sleep</strong> · hours and moons
+            </span>
+          </li>
+          <li>
+            <span className="login-pill-icon login-pill-mood">
+              <img src={smileIcon} alt="" />
+            </span>
+            <span>
+              <strong>Mood</strong> · a face and a note
+            </span>
+          </li>
+        </ul>
+      </div>
+
+      {/* ---------- Right: the form ---------- */}
+      <form className="login-card" onSubmit={handleSubmit}>
+        {/* NEW: tabs instead of the "switch" button */}
+        <div className="login-tabs">
+          <button
+            type="button"
+            className={isNewUser ? "login-tab" : "login-tab selected"}
+            onClick={() => chooseTab(false)}
+            aria-pressed={!isNewUser}
+          >
+            Log in
+          </button>
+          <button
+            type="button"
+            className={isNewUser ? "login-tab selected" : "login-tab"}
+            onClick={() => chooseTab(true)}
+            aria-pressed={isNewUser}
+          >
+            Create account
+          </button>
+        </div>
+
+        <p className="login-sub">
+          {isNewUser
+            ? "Start logging your water, sleep and mood."
+            : "Log in to see your day."}
+        </p>
+
+        <div className="login-field">
           <label htmlFor="email">Email</label>
           <input
             id="email"
+            className="login-input"
             type="email"
             autoComplete="email"
+            placeholder="you@example.com"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             required
           />
         </div>
 
-        <div>
+        <div className="login-field">
           <label htmlFor="password">Password</label>
           <input
             id="password"
+            className="login-input"
             type="password"
             autoComplete={isNewUser ? "new-password" : "current-password"}
             value={password}
@@ -96,20 +165,24 @@ function LoginPage() {
             minLength={6}
             required
           />
+          {isNewUser && (
+            <span className="login-hint">At least 6 characters</span>
+          )}
         </div>
 
-        {errorMessage && <p role="alert">{errorMessage}</p>}
+        {errorMessage && (
+          <p className="login-error" role="alert">
+            {errorMessage}
+          </p>
+        )}
 
-        <button type="submit" disabled={isWaiting}>
+        <button type="submit" className="login-button" disabled={isWaiting}>
           {buttonText}
         </button>
       </form>
 
-      <button type="button" onClick={switchMode}>
-        {isNewUser
-          ? "I already have an account"
-          : "New here? Create an account"}
-      </button>
+      {/* NEW: fairy lights along the bottom, like on the Sleep page */}
+      <FairyLights />
     </main>
   );
 }

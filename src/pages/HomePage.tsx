@@ -49,7 +49,12 @@ function HomePage() {
   return (
     <main className="home">
       <h1 className="title">How’s Your Day Going?</h1>
-      <p className="subtitle">Drink well. Sleep well. Feel well.</p>
+      {/* NEW: spaced capitals between two thin lines */}
+      <div className="subtitle-row">
+        <span className="subtitle-line subtitle-line-left"></span>
+        <p className="subtitle">Drink well · Sleep well · Feel well</p>
+        <span className="subtitle-line subtitle-line-right"></span>
+      </div>
 
       <div className="card-list">
         <LogCard

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import { deleteEntry, getAllDays, getLastDays } from "../services/entries";
+import { deleteEntry, getAllDays } from "../services/entries";
 import type { DayEntry } from "../types";
 import "./HistoryPage.css";
 
@@ -97,36 +97,43 @@ function HistoryPage() {
   // Text shown if something goes wrong
   const [errorMessage, setErrorMessage] = useState("");
 
-  // Get the days from the database when the page opens,
-  // and again every time "period" changes
+  // NEW: which day's note is open ("" = none)
+  const [openDate, setOpenDate] = useState("");
+
+  // NEW: get ALL days from the database once, when the page opens.
+  // "Last 7 days" and "All time" then only choose which days to show,
+  // so the page does not have to load (and flicker) again.
   useEffect(() => {
     async function loadDays() {
       try {
-        if (period === "week") {
-          setDays(await getLastDays(7));
-        } else {
-          setDays(await getAllDays());
-        }
+        setDays(await getAllDays());
       } catch {
         setErrorMessage("Could not load your history. Please try again.");
       }
       setLoading(false);
     }
     loadDays();
-  }, [period]);
+  }, []);
 
-  // When you click "Last 7 days" or "All time"
+  // When you click "Last 7 days" or "All time": only the list changes
   function choosePeriod(newPeriod: "week" | "all") {
-    if (newPeriod !== period) {
-      setLoading(true);
-      setErrorMessage("");
-      setPeriod(newPeriod);
+    setPeriod(newPeriod);
+  }
+
+  // NEW: open a day's note, or close it if it is already open
+  function toggleNote(date: string) {
+    if (openDate === date) {
+      setOpenDate("");
+    } else {
+      setOpenDate(date);
     }
   }
 
   // When you click "Delete" on a day
   async function handleDelete(date: string) {
-    const sure = window.confirm("Delete everything logged on " + formatDate(date) + "?");
+    const sure = window.confirm(
+      "Delete everything logged on " + formatDate(date) + "?",
+    );
     if (!sure) {
       return;
     }
@@ -143,6 +150,9 @@ function HistoryPage() {
   const weekDays = days.filter((day) => day.date >= weekStart).reverse();
   const weekWater = average(weekDays.map((day) => day.water));
   const weekSleep = average(weekDays.map((day) => day.sleepHours));
+
+  // NEW: the days in the list: the last 7 days, or every day
+  const shownDays = period === "week" ? weekDays.slice().reverse() : days;
 
   // The averages for every saved day (only shown under "All time")
   const allWater = average(days.map((day) => day.water));
@@ -214,13 +224,17 @@ function HistoryPage() {
 
               <div className="history-tabs">
                 <button
-                  className={period === "week" ? "history-tab selected" : "history-tab"}
+                  className={
+                    period === "week" ? "history-tab selected" : "history-tab"
+                  }
                   onClick={() => choosePeriod("week")}
                 >
                   Last 7 days
                 </button>
                 <button
-                  className={period === "all" ? "history-tab selected" : "history-tab"}
+                  className={
+                    period === "all" ? "history-tab selected" : "history-tab"
+                  }
                   onClick={() => choosePeriod("all")}
                 >
                   All time
@@ -230,11 +244,12 @@ function HistoryPage() {
 
             {period === "all" && days.length > 0 && (
               <p className="history-all-average">
-                All time average: {allWater} glasses of water and {allSleep} hours of sleep
+                All time average: {allWater} glasses of water and {allSleep}{" "}
+                hours of sleep
               </p>
             )}
 
-            {days.length === 0 ? (
+            {shownDays.length === 0 ? (
               <div className="history-card history-empty">
                 <p>Nothing logged yet.</p>
                 <Link to="/water" className="history-link">
@@ -243,7 +258,7 @@ function HistoryPage() {
               </div>
             ) : (
               <ul className="history-list">
-                {days.map((day) => (
+                {shownDays.map((day) => (
                   <li className="history-card history-day" key={day.date}>
                     <p className="history-day-date">{formatDate(day.date)}</p>
 
@@ -262,6 +277,20 @@ function HistoryPage() {
                       {day.mood === 0 ? "–" : moods[day.mood - 1]}
                     </p>
 
+                    {/* NEW: a Note button if the day has a note */}
+                    {day.note === "" ? (
+                      <span className="history-no-note">No note</span>
+                    ) : (
+                      <button
+                        type="button"
+                        className="history-note-button"
+                        onClick={() => toggleNote(day.date)}
+                        aria-expanded={openDate === day.date}
+                      >
+                        {openDate === day.date ? "Hide note ▴" : "Note ▾"}
+                      </button>
+                    )}
+
                     <button
                       className="history-delete"
                       onClick={() => handleDelete(day.date)}
@@ -269,6 +298,11 @@ function HistoryPage() {
                     >
                       Delete
                     </button>
+
+                    {/* NEW: the note opens under the day */}
+                    {openDate === day.date && (
+                      <p className="history-note">{day.note}</p>
+                    )}
                   </li>
                 ))}
               </ul>

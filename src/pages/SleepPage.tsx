@@ -1,34 +1,15 @@
 import { useEffect, useState } from "react";
 import { getToday, saveEntry } from "../services/entries";
-import { PageHeader, GlowButton, SavedMessage } from "../components/Shared";
+import {
+  PageHeader,
+  GlowButton,
+  SavedMessage,
+  BackHome,
+} from "../components/Shared";
 import MoonRating from "../components/MoonRating";
 import GlowSlider from "../components/GlowSlider";
 import "./sleepPage.css";
-
-// NEW: the fairy lights at the bottom. One object per light:
-// bottom = how high it hangs (px), delay = when it starts to twinkle (s)
-const FAIRY_LIGHTS = [
-  { bottom: 92, delay: 2.2 },
-  { bottom: 74, delay: 1.3 },
-  { bottom: 65, delay: 0.5 },
-  { bottom: 66, delay: 1.6 },
-  { bottom: 77, delay: 1.2 },
-  { bottom: 95, delay: 1.4 },
-  { bottom: 106, delay: 0.1 },
-  { bottom: 110, delay: 1.7 },
-  { bottom: 106, delay: 0.4 },
-  { bottom: 95, delay: 0.2 },
-  { bottom: 77, delay: 2.3 },
-  { bottom: 64, delay: 2.0 },
-  { bottom: 60, delay: 1.5 },
-  { bottom: 65, delay: 0.6 },
-  { bottom: 76, delay: 0.0 },
-  { bottom: 95, delay: 1.7 },
-  { bottom: 108, delay: 2.6 },
-  { bottom: 116, delay: 0.7 },
-  { bottom: 117, delay: 0.8 },
-  { bottom: 111, delay: 2.0 },
-];
+import { FairyLights } from "../components/Decorations";
 
 function SleepPage() {
   const [hours, setHours] = useState(7.5);
@@ -84,6 +65,8 @@ function SleepPage() {
 
   return (
     <div className="sleep-page">
+      {/* NEW: a way back to Home */}
+      <BackHome color="sleep" />
       <div className="sleep-content">
         {/* NEW: the label and the question come from PageHeader */}
         <PageHeader
@@ -145,26 +128,7 @@ function SleepPage() {
       </div>
 
       {/* Fairy lights along the bottom (just decoration) */}
-      <div className="sleep-lights" aria-hidden="true">
-        <svg
-          className="sleep-lights-wire"
-          viewBox="0 0 1280 150"
-          preserveAspectRatio="none"
-        >
-          <path d="M0 40 Q160 110 320 60 T640 60 T960 60 T1280 40" />
-        </svg>
-        {FAIRY_LIGHTS.map((light, index) => (
-          <span
-            key={index}
-            className="sleep-light"
-            style={{
-              left: 2.5 + index * 5 + "%",
-              bottom: light.bottom + "px",
-              animationDelay: light.delay + "s",
-            }}
-          ></span>
-        ))}
-      </div>
+      <FairyLights />
     </div>
   );
 }

@@ -41,10 +41,53 @@
     0 0 24px #6db6ff;
 }
 
+/* NEW: a thin line – the text – a thin line, side by side */
+.subtitle-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+/* Small spaced capitals with a colour fade: blue → purple → gold
+   (the three page colours). The fade is painted inside the letters. */
 .subtitle {
-  margin: 8px 0 0;
-  font-size: 18px;
-  color: #c9d6f2;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #6db6ff, #b3a8ff 50%, #f5bd4f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* The two thin lines fade out towards the edges */
+.subtitle-line {
+  width: 70px;
+  height: 1.5px;
+}
+
+.subtitle-line-left {
+  background: linear-gradient(90deg, rgba(109, 182, 255, 0), #6db6ff);
+}
+
+.subtitle-line-right {
+  background: linear-gradient(90deg, #f5bd4f, rgba(245, 189, 79, 0));
+}
+
+/* On phones: smaller text and no lines, so it fits on one row */
+@media (max-width: 700px) {
+  .subtitle-line {
+    display: none;
+  }
+
+  .subtitle {
+    font-size: 12px;
+    letter-spacing: 3px;
+  }
 }
 
 /* ---------- De tre korten bredvid varandra ---------- */
