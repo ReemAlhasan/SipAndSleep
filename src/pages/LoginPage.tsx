@@ -1,7 +1,4 @@
-// src/pages/LoginPage.tsx
-// The page you see when you are not logged in.
-// You can log in, or create a new account.
-
+// Shown when nobody is logged in. You can log in or create an account.
 import { useState, type FormEvent } from "react";
 import {
   createUserWithEmailAndPassword,
@@ -9,6 +6,12 @@ import {
 } from "firebase/auth";
 import { FirebaseError } from "firebase/app";
 import { auth } from "../firebase";
+import { FairyLights } from "../components/Decorations";
+import logo from "../assets/logo.svg";
+import waterIcon from "../assets/water.svg";
+import moonIcon from "../assets/moon.svg";
+import smileIcon from "../assets/smile.svg";
+import "./LoginPage.css";
 
 // Turn Firebase's error codes into friendly messages
 function getErrorMessage(error: unknown): string {
@@ -30,14 +33,12 @@ function getErrorMessage(error: unknown): string {
 function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  // true = create a new account, false = log in
-  const [isNewUser, setIsNewUser] = useState(false);
+  const [isNewUser, setIsNewUser] = useState(false); // false = log in
   const [errorMessage, setErrorMessage] = useState("");
-  // true while we wait for Firebase to answer
-  const [isWaiting, setIsWaiting] = useState(false);
+  const [isWaiting, setIsWaiting] = useState(false); // waiting for Firebase
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault(); // stop the browser from reloading the page
+    event.preventDefault(); // the page should not reload
     setErrorMessage("");
     setIsWaiting(true);
 
@@ -47,7 +48,7 @@ function LoginPage() {
       } else {
         await signInWithEmailAndPassword(auth, email, password);
       }
-      // Nothing more to do here: App.tsx notices the login and shows the app.
+      // App.tsx notices the login and shows the app
     } catch (error) {
       setErrorMessage(getErrorMessage(error));
     }
@@ -55,8 +56,8 @@ function LoginPage() {
     setIsWaiting(false);
   }
 
-  function switchMode() {
-    setIsNewUser(!isNewUser);
+  function chooseTab(newUser: boolean) {
+    setIsNewUser(newUser);
     setErrorMessage("");
   }
 
@@ -67,28 +68,89 @@ function LoginPage() {
 
   return (
     <main className="login-page">
-      <h1>Sip &amp; Sleep</h1>
-      <p>Drink well. Sleep well. Feel well.</p>
+      {/* Left side: what the app does */}
+      <div className="login-intro">
+        <div className="login-brand">
+          <img className="login-logo" src={logo} alt="" />
+          <p className="login-name">SIP &amp; SLEEP</p>
+        </div>
 
-      <h2>{isNewUser ? "Create an account" : "Log in"}</h2>
+        <h1 className="login-headline">Your day, in three small taps.</h1>
 
-      <form onSubmit={handleSubmit}>
-        <div>
+        <ul className="login-pills">
+          <li>
+            <span className="login-pill-icon login-pill-water">
+              <img src={waterIcon} alt="" />
+            </span>
+            <span>
+              <strong>Water</strong> · glasses on a shelf
+            </span>
+          </li>
+          <li>
+            <span className="login-pill-icon login-pill-sleep">
+              <img src={moonIcon} alt="" />
+            </span>
+            <span>
+              <strong>Sleep</strong> · hours and moons
+            </span>
+          </li>
+          <li>
+            <span className="login-pill-icon login-pill-mood">
+              <img src={smileIcon} alt="" />
+            </span>
+            <span>
+              <strong>Mood</strong> · a face and a note
+            </span>
+          </li>
+        </ul>
+      </div>
+
+      {/* Right side: the form */}
+      <form className="login-card" onSubmit={handleSubmit}>
+        <div className="login-tabs">
+          <button
+            type="button"
+            className={isNewUser ? "login-tab" : "login-tab selected"}
+            onClick={() => chooseTab(false)}
+            aria-pressed={!isNewUser}
+          >
+            Log in
+          </button>
+          <button
+            type="button"
+            className={isNewUser ? "login-tab selected" : "login-tab"}
+            onClick={() => chooseTab(true)}
+            aria-pressed={isNewUser}
+          >
+            Create account
+          </button>
+        </div>
+
+        <p className="login-sub">
+          {isNewUser
+            ? "Start logging your water, sleep and mood."
+            : "Log in to see your day."}
+        </p>
+
+        <div className="login-field">
           <label htmlFor="email">Email</label>
           <input
             id="email"
+            className="login-input"
             type="email"
             autoComplete="email"
+            placeholder="you@example.com"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             required
           />
         </div>
 
-        <div>
+        <div className="login-field">
           <label htmlFor="password">Password</label>
           <input
             id="password"
+            className="login-input"
             type="password"
             autoComplete={isNewUser ? "new-password" : "current-password"}
             value={password}
@@ -96,20 +158,23 @@ function LoginPage() {
             minLength={6}
             required
           />
+          {isNewUser && (
+            <span className="login-hint">At least 6 characters</span>
+          )}
         </div>
 
-        {errorMessage && <p role="alert">{errorMessage}</p>}
+        {errorMessage && (
+          <p className="login-error" role="alert">
+            {errorMessage}
+          </p>
+        )}
 
-        <button type="submit" disabled={isWaiting}>
+        <button type="submit" className="login-button" disabled={isWaiting}>
           {buttonText}
         </button>
       </form>
 
-      <button type="button" onClick={switchMode}>
-        {isNewUser
-          ? "I already have an account"
-          : "New here? Create an account"}
-      </button>
+      <FairyLights />
     </main>
   );
 }

@@ -1,11 +1,7 @@
-// ExtraBadge: the "+N extra" bubble next to the shelf after 8 glasses.
+// Shows how many glasses over the goal, e.g. "+2 extra"
 import "./ExtraBadge.css";
 
-interface ExtraBadgeProps {
-  count: number; // how many glasses over the goal
-}
-
-function ExtraBadge({ count }: ExtraBadgeProps) {
+function ExtraBadge({ count }: { count: number }) {
   return (
     <div className="extra-badge">
       <span className="extra-badge-number">+{count}</span>

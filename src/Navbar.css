@@ -13,7 +13,7 @@
   font-family: "Lexend", system-ui, sans-serif;
 }
 
-/* "SIP & SLEEP", in capitals with a soft blue glow like the logo */
+/* "SIP & SLEEP" with a soft blue glow */
 .navbar-logo {
   display: flex;
   align-items: center;
@@ -27,7 +27,6 @@
   text-shadow: 0 0 16px rgba(109, 182, 255, 0.6);
 }
 
-/* NEW: the logo picture next to the name */
 .navbar-logo-img {
   width: 52px;
   height: 52px;
@@ -74,7 +73,7 @@
   text-decoration-thickness: 2px;
 }
 
-/* NEW: Log out gets a thin round frame and an icon, so it is easy to find */
+/* Log out has a frame and an icon so it is easy to find */
 .navbar-links .navbar-logout {
   display: flex;
   align-items: center;
@@ -84,7 +83,6 @@
   border-radius: 999px;
 }
 
-/* The door icon: drawn with lines in the same colour as the text */
 .navbar-logout svg {
   width: 18px;
   height: 18px;
@@ -95,31 +93,6 @@
   stroke-linejoin: round;
 }
 
-/* Hover: the frame turns light blue too */
 .navbar-links .navbar-logout:hover {
   border-color: #6db6ff;
-}
-
-/* On phones: logo on top, links underneath */
-@media (max-width: 700px) {
-  .navbar {
-    flex-direction: column;
-    gap: 12px;
-    padding: 16px 24px;
-  }
-
-  .navbar-logo {
-    font-size: 26px;
-  }
-
-  .navbar-links {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 20px;
-  }
-
-  .navbar-logo-img {
-    width: 40px;
-    height: 40px;
-  }
 }

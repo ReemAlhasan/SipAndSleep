@@ -1,9 +1,5 @@
-/* Styles for the Mood page. All class names start with "mood-"
-   so they don't affect the other pages. */
-
-/* ---------- NEW: no extra scrolling (the same trick as on Home) ----------
-   The app becomes a column: the menu on top, the page takes the rest.
-   So the page is exactly as tall as the screen, not taller. */
+/* Makes the page exactly as tall as the screen so there is no scrolling:
+   #root becomes a column and the page fills the space under the menu. */
 body:has(.mood-page) #root {
   min-height: 100vh;
   display: flex;
@@ -15,31 +11,28 @@ body:has(.mood-page) #root > main {
   display: flex;
 }
 
-/* ---------- The page: the same night sky as Home ---------- */
 .mood-page {
-  position: relative; /* so the light can sit at the bottom */
-  flex: 1; /* NEW: fill the space under the menu, no more */
+  flex: 1;
   box-sizing: border-box;
-  padding: 24px 64px 40px; /* NEW: less empty space at the bottom */
-  overflow: hidden; /* the blurry glow must not stick out */
+  padding: 24px 64px 40px;
+  overflow: hidden; /* keeps the blurred glow inside the page */
   background: linear-gradient(180deg, #141a33 0%, #1f2a55 60%, #22396e 100%);
   color: #eaf2ff;
   font-family: "Lexend", system-ui, sans-serif;
 }
 
-/* Everything in one centred column */
+/* z-index keeps the content above the stars */
 .mood-content {
-  position: relative; /* stays on top of the light */
+  position: relative;
   z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 24px; /* NEW: a bit tighter, so everything fits */
+  gap: 24px;
   max-width: 1100px;
   margin: 0 auto;
 }
 
-/* The 5 tiles in a row. flex-wrap = on a phone they wrap. */
 .mood-tiles {
   display: flex;
   flex-wrap: wrap;
@@ -48,7 +41,7 @@ body:has(.mood-page) #root > main {
   padding-top: 6px;
 }
 
-/* ---------- The save area, centred at the very end (same as Water) ---------- */
+/* ---------- Saving ---------- */
 .mood-save-area {
   display: flex;
   flex-direction: column;
@@ -57,7 +50,6 @@ body:has(.mood-page) #root > main {
   margin-top: 8px;
 }
 
-/* Small text while there are changes that are not saved yet */
 .mood-unsaved {
   margin: 0;
   font-size: 14px;
@@ -68,89 +60,4 @@ body:has(.mood-page) #root > main {
   margin: 0;
   color: #ffb4b4;
   font-weight: 600;
-}
-
-/* ---------- The soft white light at the bottom ---------- */
-.mood-light {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 150px;
-  pointer-events: none; /* you can click "through" it */
-}
-
-/* 1) A white fade from nothing (top) to soft white (bottom) */
-.mood-light-fade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(234, 242, 255, 0.05) 30%,
-    rgba(234, 242, 255, 0.16) 65%,
-    rgba(255, 255, 255, 0.3) 100%
-  );
-  animation: mood-shimmer 4.5s ease-in-out infinite;
-}
-
-/* 2) A big, blurry white glow that breathes a bit later */
-.mood-light-glow {
-  position: absolute;
-  left: 10%;
-  right: 10%;
-  bottom: -60px;
-  height: 140px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.28);
-  filter: blur(40px);
-  animation: mood-shimmer 4.5s ease-in-out 1.5s infinite;
-}
-
-/* Brighter, then softer, again and again = a shimmer */
-@keyframes mood-shimmer {
-  0%,
-  100% {
-    opacity: 0.7;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-/* ---------- NEW: small twinkling stars in the light ---------- */
-.mood-star {
-  position: absolute;
-  border-radius: 50%;
-  background: #ffffff;
-  box-shadow: 0 0 8px 2px rgba(230, 225, 255, 0.8);
-  animation: mood-twinkle 2.6s ease-in-out infinite;
-}
-
-/* Dim and small → bright and a bit bigger → dim again */
-@keyframes mood-twinkle {
-  0%,
-  100% {
-    opacity: 0.2;
-    transform: scale(0.7);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.15);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .mood-light-fade,
-  .mood-light-glow,
-  .mood-star {
-    animation: none;
-  }
-}
-
-/* Smaller side space on phones */
-@media (max-width: 600px) {
-  .mood-page {
-    padding: 24px 16px 40px;
-  }
 }

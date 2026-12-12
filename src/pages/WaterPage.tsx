@@ -1,27 +1,26 @@
 import { useEffect, useState } from "react";
 import { getToday, saveEntry } from "../services/entries";
-import { PageHeader, GlowButton, SavedMessage } from "../components/Shared";
+import {
+  PageHeader,
+  GlowButton,
+  SavedMessage,
+  BackHome,
+} from "../components/Shared";
 import WaterGlass from "../components/WaterGlass";
 import ExtraBadge from "../components/ExtraBadge";
 import "./WaterPage.css";
 
-// The daily goal: 8 glasses = 2 liters (1 glass = 250 ml)
+// Daily goal: 8 glasses = 2 liters
 const GOAL = 8;
-
-// One number for each glass on the shelf (8 glasses)
 const GLASS_SLOTS = [0, 1, 2, 3, 4, 5, 6, 7];
 
 function WaterPage() {
-  // Glasses today. Starts at 0, then the real number is loaded.
   const [glasses, setGlasses] = useState(0);
-  // NEW: true when + or − was pressed but "Save" not yet
-  const [hasChanges, setHasChanges] = useState(false);
-  // NEW: true right after a successful save (shows "✓ Saved")
+  const [hasChanges, setHasChanges] = useState(false); // changed but not saved
   const [isSaved, setIsSaved] = useState(false);
-  // Text shown if saving fails
   const [errorMessage, setErrorMessage] = useState("");
 
-  // When the page opens, show today's saved glasses
+  // Load today's number of glasses when the page opens
   useEffect(() => {
     async function loadToday() {
       const today = await getToday();
@@ -30,16 +29,11 @@ function WaterPage() {
     loadToday();
   }, []);
 
-  // 1 glass = 250 ml = 0.25 liters
-  const liters = glasses * 0.25;
-
-  // Glasses left until the goal, and glasses over the goal
+  const liters = glasses * 0.25; // 1 glass = 250 ml
   const glassesLeft = Math.max(GOAL - glasses, 0);
   const extraGlasses = Math.max(glasses - GOAL, 0);
-  // true when the goal (8 glasses) is reached
   const goalReached = glasses >= GOAL;
 
-  // The small text under the big number
   let goalText = glassesLeft + " to go to your 2 L goal";
   if (glassesLeft === 0 && extraGlasses === 0) {
     goalText = "goal reached, well done!";
@@ -47,27 +41,24 @@ function WaterPage() {
     goalText = "goal reached + " + extraGlasses + " extra!";
   }
 
-  // NEW: + and − only change the number on the screen.
-  // Nothing is saved until the user presses "Save water".
+  // The buttons only change the number on screen.
+  // Nothing is stored until the user presses "Save water".
   function changeGlasses(newTotal: number) {
     setGlasses(newTotal);
     setHasChanges(true);
     setIsSaved(false);
   }
 
-  // Add one glass
   function addGlass() {
     changeGlasses(glasses + 1);
   }
 
-  // Remove one glass (never below 0)
   function removeGlass() {
     if (glasses > 0) {
       changeGlasses(glasses - 1);
     }
   }
 
-  // NEW: save today's total when the user presses "Save water"
   async function saveWater() {
     setErrorMessage("");
     try {
@@ -81,15 +72,16 @@ function WaterPage() {
 
   return (
     <div className="water-page">
+      <BackHome color="water" />
+
       <div className="water-content">
-        {/* NEW: the label and the question come from PageHeader */}
         <PageHeader
           label="WATER"
           question="How much have you sipped today?"
           color="water"
         />
 
-        {/* NEW: the 8 glasses standing on a glowing shelf */}
+        {/* Eight glasses on a shelf */}
         <div className="water-shelf-area">
           <div className="water-glasses">
             {GLASS_SLOTS.map((slot) => (
@@ -116,7 +108,6 @@ function WaterPage() {
           {!goalReached && " · tap the glowing glass to add"}
         </p>
 
-        {/* The number on the left, + and − on the right */}
         <div className="water-bottom">
           <div>
             <p className="water-count" aria-live="polite">
@@ -142,7 +133,6 @@ function WaterPage() {
           </div>
         </div>
 
-        {/* NEW: the save button, centred at the very end (same on every page) */}
         <div className="water-save-area">
           <GlowButton
             color="water"
@@ -152,11 +142,8 @@ function WaterPage() {
           >
             Save water
           </GlowButton>
-
           {hasChanges && <p className="water-unsaved">Not saved yet</p>}
-
           {isSaved && <SavedMessage color="water" />}
-
           {errorMessage && (
             <p className="water-error" role="alert">
               {errorMessage}

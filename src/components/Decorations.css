@@ -1,0 +1,112 @@
+/* The page that holds a decoration is what it is positioned in */
+:has(> .fairy-lights),
+:has(> .twinkle-stars) {
+  position: relative;
+}
+
+/* A strip along the bottom of the page. pointer-events: none lets clicks
+   go through to whatever is underneath. */
+.fairy-lights,
+.twinkle-stars {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 150px;
+  pointer-events: none;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+/* ---------- FairyLights ---------- */
+.fairy-wire {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: rgba(234, 242, 255, 0.25);
+  stroke-width: 1.5;
+}
+
+.fairy-light {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  margin: 0 0 -3.5px -3.5px;
+  border-radius: 50%;
+  background: #e6e1ff;
+  box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.7);
+  animation: twinkle 2.6s ease-in-out infinite;
+}
+
+.fairy-light:nth-child(3n) {
+  background: #fff4d6;
+}
+
+.fairy-light:nth-child(3n + 1) {
+  background: #ffffff;
+}
+
+/* ---------- TwinkleStars ---------- */
+.twinkle-star {
+  position: absolute;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 8px 2px rgba(230, 225, 255, 0.8);
+  animation: twinkle 2.6s ease-in-out infinite;
+}
+
+.twinkle-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(234, 242, 255, 0.05) 30%,
+    rgba(234, 242, 255, 0.16) 65%,
+    rgba(255, 255, 255, 0.3) 100%
+  );
+  animation: shimmer 4.5s ease-in-out infinite;
+}
+
+.twinkle-glow {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: -60px;
+  height: 140px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.28);
+  filter: blur(40px);
+  animation: shimmer 4.5s ease-in-out 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fairy-light,
+  .twinkle-star,
+  .twinkle-fade,
+  .twinkle-glow {
+    animation: none;
+  }
+}

@@ -1,15 +1,14 @@
-// WaterGlass: one tumbler glass on the water shelf.
+// One glass on the water shelf
 import "./WaterGlass.css";
 
 interface WaterGlassProps {
-  filled: boolean; // true = this glass has water in it
-  isNext: boolean; // true = the next empty glass (it glows and can be tapped)
-  goalReached: boolean; // true = 8 glasses or more (every glass glows)
-  onAdd: () => void; // what happens when you tap the next glass
+  filled: boolean;
+  isNext: boolean; // the next empty glass, which can be clicked
+  goalReached: boolean;
+  onAdd: () => void;
 }
 
 function WaterGlass({ filled, isNext, goalReached, onAdd }: WaterGlassProps) {
-  // 1) The next empty glass is a button you can tap to add a glass
   if (isNext) {
     return (
       <button
@@ -23,18 +22,16 @@ function WaterGlass({ filled, isNext, goalReached, onAdd }: WaterGlassProps) {
     );
   }
 
-  // 2) All the other glasses: full or empty
   let className = "water-glass";
   if (goalReached) {
-    className = className + " water-glass-glow";
+    className += " water-glass-glow";
   }
 
   return (
     <div className={className} aria-hidden="true">
       {filled && (
         <div className="water-glass-water">
-          {/* A small wave on top of the water. It is twice as wide
-              as the glass and slides left, so it never ends. */}
+          {/* The wave is twice as wide as the glass and slides to the left */}
           <svg
             className="water-glass-wave"
             viewBox="0 0 200 40"

@@ -1,16 +1,15 @@
-// NoteBox: a journal-style text box with a pen icon and a "0 / 300" counter.
+// Text box for a short note about the day, with a character counter
 import "./NoteBox.css";
 
 interface NoteBoxProps {
-  value: string; // the text right now
-  maxLength: number; // the most letters you can write
-  onChange: (value: string) => void; // what happens when you type
+  value: string;
+  maxLength: number;
+  onChange: (value: string) => void;
 }
 
 function NoteBox({ value, maxLength, onChange }: NoteBoxProps) {
   return (
     <div className="note-box">
-      {/* htmlFor + id connect the label to the text box (screen readers) */}
       <label className="note-box-label" htmlFor="day-note">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 20h9" />
@@ -29,7 +28,6 @@ function NoteBox({ value, maxLength, onChange }: NoteBoxProps) {
         onChange={(event) => onChange(event.target.value)}
       />
 
-      {/* How many letters you have used */}
       <p className="note-box-count">
         {value.length} / {maxLength}
       </p>
