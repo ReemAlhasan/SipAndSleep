@@ -1,13 +1,11 @@
-/* ---------- Decorations: the moving things at the bottom of the pages ---------- */
-
-/* The page that holds a decoration becomes its anchor,
-   so the decoration sits at the bottom of the PAGE */
+/* The page that holds a decoration is what it is positioned in */
 :has(> .fairy-lights),
 :has(> .twinkle-stars) {
   position: relative;
 }
 
-/* Both decorations: a strip along the bottom you can click "through" */
+/* A strip along the bottom of the page. pointer-events: none lets clicks
+   go through to whatever is underneath. */
 .fairy-lights,
 .twinkle-stars {
   position: absolute;
@@ -18,7 +16,6 @@
   pointer-events: none;
 }
 
-/* Dim and small → bright and a bit bigger → dim again (used by both) */
 @keyframes twinkle {
   0%,
   100% {
@@ -31,7 +28,7 @@
   }
 }
 
-/* ---------- 1. FairyLights ---------- */
+/* ---------- FairyLights ---------- */
 .fairy-wire {
   position: absolute;
   inset: 0;
@@ -46,14 +43,13 @@
   position: absolute;
   width: 7px;
   height: 7px;
-  margin: 0 0 -3.5px -3.5px; /* centre it on its spot */
+  margin: 0 0 -3.5px -3.5px;
   border-radius: 50%;
   background: #e6e1ff;
   box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.7);
   animation: twinkle 2.6s ease-in-out infinite;
 }
 
-/* Every 3rd light is warm yellow, every other 3rd is white */
 .fairy-light:nth-child(3n) {
   background: #fff4d6;
 }
@@ -62,7 +58,7 @@
   background: #ffffff;
 }
 
-/* ---------- 2. TwinkleStars ---------- */
+/* ---------- TwinkleStars ---------- */
 .twinkle-star {
   position: absolute;
   border-radius: 50%;
@@ -71,7 +67,6 @@
   animation: twinkle 2.6s ease-in-out infinite;
 }
 
-/* glow: a white fade from nothing (top) to soft white (bottom) */
 .twinkle-fade {
   position: absolute;
   inset: 0;
@@ -85,7 +80,6 @@
   animation: shimmer 4.5s ease-in-out infinite;
 }
 
-/* glow: a big, blurry white light that breathes a bit later */
 .twinkle-glow {
   position: absolute;
   left: 10%;
@@ -98,7 +92,6 @@
   animation: shimmer 4.5s ease-in-out 1.5s infinite;
 }
 
-/* Brighter, then softer, again and again */
 @keyframes shimmer {
   0%,
   100% {
@@ -109,7 +102,6 @@
   }
 }
 
-/* No moving things for people who turned off animations */
 @media (prefers-reduced-motion: reduce) {
   .fairy-light,
   .twinkle-star,

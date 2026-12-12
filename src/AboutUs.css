@@ -23,14 +23,14 @@
   border-radius: 28px;
   box-shadow: 0 0 40px rgba(109, 182, 255, 0.35); /* soft blue glow */
   color: #1a2447;
-  font-family: 'Lexend', system-ui, sans-serif;
+  font-family: "Lexend", system-ui, sans-serif;
 }
 
 /* "About Sip & Sleep" in the wide heading font */
 .modal-box h2 {
   margin: 0 0 24px;
   padding-right: 56px; /* room for the X button */
-  font-family: 'Unbounded', 'Lexend', sans-serif;
+  font-family: "Unbounded", "Lexend", sans-serif;
   font-size: 30px;
   font-weight: 800;
   font-style: italic;

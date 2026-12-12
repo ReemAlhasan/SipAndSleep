@@ -1,11 +1,9 @@
-/* ---------- GlowSlider: track + fill + knob, real slider on top ---------- */
 .glow-slider {
-  position: relative; /* the 4 layers are placed inside this box */
+  position: relative;
   width: 100%;
   height: 30px;
 }
 
-/* 1) The track: soft, light purple, a little blurry glow */
 .glow-slider-track {
   position: absolute;
   left: 0;
@@ -17,7 +15,7 @@
   box-shadow: 0 0 14px rgba(201, 191, 255, 0.35);
 }
 
-/* 2) The fill: dark, shiny purple with a light line on top (3D) */
+/* The part of the track that is filled */
 .glow-slider-fill {
   position: absolute;
   left: 0;
@@ -31,7 +29,6 @@
   transition: width 0.15s;
 }
 
-/* 3) The knob: a glowing round "pearl" */
 .glow-slider-knob {
   position: absolute;
   top: 2px;
@@ -43,7 +40,7 @@
   transition: left 0.15s;
 }
 
-/* 4) The real slider: covers everything, but you can't see it */
+/* The real slider covers the whole area but is invisible */
 .glow-slider-input {
   position: absolute;
   inset: 0;
@@ -54,7 +51,6 @@
   cursor: pointer;
 }
 
-/* Keyboard users: show a ring around the knob when the slider is focused */
 .glow-slider:has(.glow-slider-input:focus-visible) .glow-slider-knob {
   outline: 3px solid #eaf2ff;
   outline-offset: 3px;

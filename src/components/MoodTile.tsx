@@ -1,17 +1,17 @@
-// MoodTile: one 3D tile with a face and a word. The chosen one turns gold.
+// One mood to choose: a face and a word. The chosen tile turns gold.
 import "./MoodTile.css";
 
 interface MoodTileProps {
-  emoji: string; // the face, for example "🙂"
-  word: string; // the word under the face, for example "Good"
-  selected: boolean; // true = this is the chosen mood
-  onPick: () => void; // what happens when you tap the tile
+  emoji: string;
+  word: string;
+  selected: boolean;
+  onPick: () => void;
 }
 
 function MoodTile({ emoji, word, selected, onPick }: MoodTileProps) {
   let className = "mood-tile";
   if (selected) {
-    className = className + " mood-tile-selected";
+    className += " mood-tile-selected";
   }
 
   return (

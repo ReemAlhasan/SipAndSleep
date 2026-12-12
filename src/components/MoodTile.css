@@ -1,4 +1,3 @@
-/* ---------- MoodTile: a 3D tile like the cards on Home ---------- */
 .mood-tile {
   display: flex;
   flex-direction: column;
@@ -10,9 +9,7 @@
   box-sizing: border-box;
   border: none;
   border-radius: 26px;
-  /* dark blue, a bit lighter at the top = looks raised */
   background: linear-gradient(160deg, #2a3a70 -30%, #1f2a55 60%, #18214a 100%);
-  /* light line on top + dark "edge" underneath = 3D */
   box-shadow:
     inset 0 2px 0 rgba(255, 255, 255, 0.12),
     0 8px 0 #141a33,
@@ -25,7 +22,6 @@
   transition: transform 0.15s;
 }
 
-/* Lifts a little when the mouse is over it */
 .mood-tile:hover {
   transform: translateY(-4px);
 }
@@ -35,13 +31,12 @@
   outline-offset: 4px;
 }
 
-/* The faces are grey until they are chosen */
+/* The faces are grey until one is chosen */
 .mood-tile-emoji {
   font-size: 44px;
   filter: grayscale(1) opacity(0.75);
 }
 
-/* ---------- The chosen tile: gold, glowing, and it bounces ---------- */
 .mood-tile-selected {
   background: linear-gradient(160deg, #fff1cf -30%, #f5bd4f 45%, #c98a12 100%);
   box-shadow:
@@ -52,12 +47,11 @@
   animation: mood-tile-bounce 0.5s ease-out forwards;
 }
 
-/* The chosen face gets its colour back */
 .mood-tile-selected .mood-tile-emoji {
   filter: none;
 }
 
-/* Jump up, then stay a little higher than the others */
+/* Jumps up and then stays a little higher than the others */
 @keyframes mood-tile-bounce {
   0% {
     transform: translateY(0);

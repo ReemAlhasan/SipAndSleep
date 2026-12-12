@@ -1,6 +1,4 @@
-/* ========== 1. PageHeader ========== */
-
-/* The label and the question, centred, close together */
+/* ---------- PageHeader ---------- */
 .page-header {
   display: flex;
   flex-direction: column;
@@ -9,7 +7,6 @@
   text-align: center;
 }
 
-/* The small label with wide letters */
 .page-header-label {
   margin: 0;
   font-size: 14px;
@@ -17,7 +14,6 @@
   letter-spacing: 4px;
 }
 
-/* The big question with a neon glow, like the title on Home */
 .page-header-question {
   margin: 0;
   font-size: 46px;
@@ -29,13 +25,12 @@
     0 0 24px #6db6ff;
 }
 
-/* The page colours: only the label, and Sleep's glow */
 .page-header-water .page-header-label {
-  color: #4fb3ff; /* blue, like the Water card on Home */
+  color: #4fb3ff;
 }
 
 .page-header-sleep .page-header-label {
-  color: #a99bff; /* purple, like the Sleep card on Home */
+  color: #a99bff;
 }
 
 .page-header-sleep .page-header-question {
@@ -46,18 +41,10 @@
 }
 
 .page-header-mood .page-header-label {
-  color: #f5bd4f; /* gold, like the Mood card on Home */
+  color: #f5bd4f;
 }
 
-/* Smaller question on phones */
-@media (max-width: 700px) {
-  .page-header-question {
-    font-size: 32px;
-  }
-}
-
-/* ========== 2. GlowButton ========== */
-
+/* ---------- GlowButton ---------- */
 .glow-button {
   min-height: 56px;
   padding: 0 28px;
@@ -69,7 +56,7 @@
   transition: transform 0.12s;
 }
 
-/* Lifts on hover, presses down on click: feels like a real 3D button */
+/* Lifts on hover and presses down on click */
 .glow-button:hover:not(:disabled) {
   transform: translateY(-3px);
 }
@@ -78,50 +65,43 @@
   transform: translateY(3px);
 }
 
-/* Greyed out when it can't be used */
 .glow-button:disabled {
   opacity: 0.4;
   cursor: not-allowed;
 }
 
-/* White outline when you reach it with the keyboard (Tab) */
 .glow-button:focus-visible {
   outline: 3px solid #eaf2ff;
   outline-offset: 4px;
 }
 
-/* main: filled, with a light edge on top and a dark "base" underneath */
+/* Filled button: light edge on top and a darker edge below */
 .glow-button-main {
   border: none;
   color: #ffffff;
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.45),
+    0 6px 0 var(--edge),
+    0 12px 22px rgba(10, 14, 35, 0.45);
 }
 
 .glow-button-main.glow-button-water {
+  --edge: #1f7fd1;
   background: linear-gradient(160deg, #d6eeff -30%, #4fb3ff 45%, #1f7fd1 100%);
-  box-shadow:
-    inset 0 3px 0 rgba(255, 255, 255, 0.45),
-    0 6px 0 #1f7fd1,
-    0 12px 22px rgba(10, 14, 35, 0.45);
 }
 
 .glow-button-main.glow-button-sleep {
+  --edge: #5a48d6;
   background: linear-gradient(160deg, #e6e1ff -30%, #8b7cf6 45%, #5a48d6 100%);
-  box-shadow:
-    inset 0 3px 0 rgba(255, 255, 255, 0.45),
-    0 6px 0 #5a48d6,
-    0 12px 22px rgba(10, 14, 35, 0.45);
 }
 
 .glow-button-main.glow-button-mood {
-  color: #3a2a05; /* dark text on gold, so it is easy to read */
+  --edge: #c98a12;
+  color: #3a2a05;
   background: linear-gradient(160deg, #fff1cf -30%, #f5bd4f 45%, #c98a12 100%);
-  box-shadow:
-    inset 0 3px 0 rgba(255, 255, 255, 0.45),
-    0 6px 0 #c98a12,
-    0 12px 22px rgba(10, 14, 35, 0.45);
 }
 
-/* outline: dark with a coloured edge (for − buttons) */
+/* Dark button with a coloured border */
 .glow-button-outline {
   border: 2px solid;
   background-color: #1f2a55;
@@ -141,7 +121,6 @@
   border-color: #f5bd4f;
 }
 
-/* pulse: a soft glow that comes and goes */
 .glow-button-pulse {
   animation: glow-button-pulse 2s ease-in-out infinite;
 }
@@ -156,9 +135,7 @@
   }
 }
 
-/* ========== 3. SavedMessage ========== */
-
-/* A small pill that pops in */
+/* ---------- SavedMessage ---------- */
 .saved-message {
   margin: 0;
   padding: 8px 16px;
@@ -170,7 +147,6 @@
   animation: saved-message-pop 0.35s ease-out;
 }
 
-/* The page colour: a coloured edge and a light tint inside */
 .saved-message-water {
   border-color: #4fb3ff;
   background-color: rgba(79, 179, 255, 0.15);
@@ -197,25 +173,13 @@
   }
 }
 
-/* Inclusive design: no movement for people who turned off animations */
-@media (prefers-reduced-motion: reduce) {
-  .glow-button,
-  .saved-message {
-    animation: none;
-    transition: none;
-  }
-}
+/* ---------- BackHome ---------- */
 
-/* ---------- 4. BackHome: "← Back to Home" in plain white text ---------- */
-
-/* The box that holds "Back to Home" (the page) becomes its anchor,
-   so the link always stays inside the page, under the menu */
+/* The page that holds the link is what it is positioned in */
 :has(> .back-home) {
   position: relative;
 }
 
-/* position: absolute = it sits in the top left corner of the PAGE
-   (under the menu) and does not push the rest of the page down. */
 .back-home {
   position: absolute;
   top: 20px;
@@ -230,7 +194,6 @@
   text-decoration: none;
 }
 
-/* The white arrow, drawn with lines in the same colour as the text */
 .back-home svg {
   width: 20px;
   height: 20px;
@@ -242,13 +205,13 @@
   transition: transform 0.2s;
 }
 
-/* Hover: a thin line under the text, and the arrow moves a little left */
 .back-home:hover,
 .back-home:focus-visible {
   text-decoration: underline;
   text-underline-offset: 5px;
 }
 
+/* The arrow moves a little to the left on hover */
 .back-home:hover svg,
 .back-home:focus-visible svg {
   transform: translateX(-3px);
@@ -259,7 +222,6 @@
   outline-offset: 4px;
 }
 
-/* A soft glow in the page's own colour on hover */
 .back-home-water:hover {
   text-shadow: 0 0 12px rgba(79, 179, 255, 0.8);
 }
@@ -272,16 +234,12 @@
   text-shadow: 0 0 12px rgba(245, 189, 79, 0.8);
 }
 
-/* On phones it sits above the page instead, so it never covers the heading */
-@media (max-width: 700px) {
-  .back-home {
-    position: static;
-    margin-bottom: 16px;
-  }
-}
-
+/* No animations for users who have turned them off */
 @media (prefers-reduced-motion: reduce) {
+  .glow-button,
+  .saved-message,
   .back-home svg {
+    animation: none;
     transition: none;
   }
 }

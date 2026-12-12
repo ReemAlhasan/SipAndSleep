@@ -1,7 +1,4 @@
-// src/pages/LoginPage.tsx
-// The page you see when you are not logged in.
-// You can log in, or create a new account.
-
+// Shown when nobody is logged in. You can log in or create an account.
 import { useState, type FormEvent } from "react";
 import {
   createUserWithEmailAndPassword,
@@ -36,14 +33,12 @@ function getErrorMessage(error: unknown): string {
 function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  // true = create a new account, false = log in
-  const [isNewUser, setIsNewUser] = useState(false);
+  const [isNewUser, setIsNewUser] = useState(false); // false = log in
   const [errorMessage, setErrorMessage] = useState("");
-  // true while we wait for Firebase to answer
-  const [isWaiting, setIsWaiting] = useState(false);
+  const [isWaiting, setIsWaiting] = useState(false); // waiting for Firebase
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault(); // stop the browser from reloading the page
+    event.preventDefault(); // the page should not reload
     setErrorMessage("");
     setIsWaiting(true);
 
@@ -53,7 +48,7 @@ function LoginPage() {
       } else {
         await signInWithEmailAndPassword(auth, email, password);
       }
-      // Nothing more to do here: App.tsx notices the login and shows the app.
+      // App.tsx notices the login and shows the app
     } catch (error) {
       setErrorMessage(getErrorMessage(error));
     }
@@ -61,7 +56,6 @@ function LoginPage() {
     setIsWaiting(false);
   }
 
-  // NEW: the two tabs at the top of the form
   function chooseTab(newUser: boolean) {
     setIsNewUser(newUser);
     setErrorMessage("");
@@ -74,7 +68,7 @@ function LoginPage() {
 
   return (
     <main className="login-page">
-      {/* ---------- Left: what the app is ---------- */}
+      {/* Left side: what the app does */}
       <div className="login-intro">
         <div className="login-brand">
           <img className="login-logo" src={logo} alt="" />
@@ -111,9 +105,8 @@ function LoginPage() {
         </ul>
       </div>
 
-      {/* ---------- Right: the form ---------- */}
+      {/* Right side: the form */}
       <form className="login-card" onSubmit={handleSubmit}>
-        {/* NEW: tabs instead of the "switch" button */}
         <div className="login-tabs">
           <button
             type="button"
@@ -181,7 +174,6 @@ function LoginPage() {
         </button>
       </form>
 
-      {/* NEW: fairy lights along the bottom, like on the Sleep page */}
       <FairyLights />
     </main>
   );

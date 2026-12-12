@@ -3,10 +3,10 @@ import { Link } from "react-router";
 import { getToday } from "../services/entries";
 import type { DayEntry } from "../types";
 import { PageHeader } from "../components/Shared";
-import "./TodayPage.css";
 import { TwinkleStars } from "../components/Decorations";
+import "./TodayPage.css";
 
-// The same faces and words as on the Mood page (score 1 to 5)
+// Same faces and words as on the Mood page
 const moods = [
   { emoji: "😞", label: "Terrible" },
   { emoji: "😕", label: "Bad" },
@@ -15,20 +15,19 @@ const moods = [
   { emoji: "😄", label: "Great" },
 ];
 
-// The same words as under the moons on the Sleep page
+// Same words as under the moons on the Sleep page
 const sleepWords = ["Terrible", "Bad", "Okay", "Good", "Great"];
 
-// The water goal: 8 glasses = 2 liters
-const GOAL = 8;
+const GOAL = 8; // glasses of water per day
 
-// Today's date, e.g. "Friday, December 11"
+// e.g. "Friday, December 11"
 const date = new Date().toLocaleDateString("en-US", {
   weekday: "long",
   month: "long",
   day: "numeric",
 });
 
-// The small arrow in the corner of each card = "you can click this"
+// Small arrow in the corner that shows the card can be clicked
 function CornerArrow() {
   return (
     <span className="today-arrow" aria-hidden="true">
@@ -41,10 +40,8 @@ function CornerArrow() {
 }
 
 function TodayPage() {
-  // Today's saved values. null = still loading
-  const [today, setToday] = useState<DayEntry | null>(null);
+  const [today, setToday] = useState<DayEntry | null>(null); // null while loading
 
-  // When the page opens, get today's values from the database
   useEffect(() => {
     async function loadToday() {
       const savedDay = await getToday();
@@ -53,7 +50,6 @@ function TodayPage() {
     loadToday();
   }, []);
 
-  // Show this until the data has arrived
   if (today === null) {
     return (
       <div className="today-page">
@@ -90,12 +86,11 @@ function TodayPage() {
 
   return (
     <div className="today-page">
-      {/* The twinkling stars at the bottom (a component) */}
       <TwinkleStars count={70} />
 
       <PageHeader label="TODAY'S SUMMARY" question={date} color="water" />
 
-      {/* The three cards. Each card is a Link: click it to change that part */}
+      {/* Each card links to the page where that value is changed */}
       <div className="today-cards">
         <Link to="/water" className="today-card today-card-water">
           <CornerArrow />
@@ -103,7 +98,6 @@ function TodayPage() {
           <p className="today-value">
             {glasses} <span className="today-unit">/ 8 glasses</span>
           </p>
-          {/* The bar fills up: 8 glasses = 100% */}
           <div className="today-bar">
             <div
               className="today-bar-fill"
@@ -120,14 +114,13 @@ function TodayPage() {
             {hours === 0 ? "–" : hours}{" "}
             <span className="today-unit">hours</span>
           </p>
-          {/* 24 hours = 100%, the same as the slider on the Sleep page */}
+          {/* 24 hours = a full bar, like the slider on the Sleep page */}
           <div className="today-bar">
             <div
               className="today-bar-fill"
               style={{ width: (hours / 24) * 100 + "%" }}
             ></div>
           </div>
-          {/* 5 small moons: the chosen number of them light up */}
           <div className="today-moons">
             {[1, 2, 3, 4, 5].map((moon) => (
               <svg
@@ -147,7 +140,6 @@ function TodayPage() {
           <CornerArrow />
           <p className="today-label">MOOD</p>
           <p className="today-value">{moodWord}</p>
-          {/* 5 small faces: the chosen one is gold */}
           <div className="today-faces">
             {moods.map((face, index) => (
               <span
@@ -164,7 +156,6 @@ function TodayPage() {
         </Link>
       </div>
 
-      {/* The note: also a Link, to write more on the Mood page */}
       <Link to="/mood" className="today-note">
         <CornerArrow />
         <div className="today-note-top">

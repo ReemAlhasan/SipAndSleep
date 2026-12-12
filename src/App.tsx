@@ -14,10 +14,8 @@ import WaterPage from "./pages/WaterPage.tsx";
 import LoginPage from "./pages/LoginPage.tsx";
 
 function App() {
-  // Who is logged in? null = nobody
-  const [user, setUser] = useState<User | null>(null);
-  // true while Firebase checks if you are still logged in from last time
-  const [loading, setLoading] = useState(true);
+  const [user, setUser] = useState<User | null>(null); // null = nobody
+  const [loading, setLoading] = useState(true); // checking if still logged in
 
   useEffect(() => {
     // Firebase calls this every time someone logs in or out
@@ -29,17 +27,14 @@ function App() {
     return unsubscribe;
   }, []);
 
-  // 1. Still checking
   if (loading) {
     return <p>Loading…</p>;
   }
 
-  // 2. Nobody logged in (we build the real login page in the next step)
   if (user === null) {
     return <LoginPage />;
   }
 
-  // 3. Logged in: show the app as before
   return (
     <>
       <Navbar />

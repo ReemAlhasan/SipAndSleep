@@ -1,19 +1,20 @@
 import { Link, NavLink } from "react-router";
-import AboutUsModal from "./AboutUs";
-import "./Navbar.css";
-import logo from "./assets/logo.svg";
 import { signOut } from "firebase/auth";
 import { auth } from "./firebase";
+import AboutUsModal from "./AboutUs";
+import logo from "./assets/logo.svg";
+import "./Navbar.css";
 
 function Navbar() {
-  // Log out: Firebase forgets the user, and App.tsx shows the login page again
+  // After signing out, App.tsx shows the login page again
   function handleLogOut() {
     signOut(auth);
   }
+
   return (
     <nav className="navbar">
       <Link to="/" className="navbar-logo">
-        {/* NEW: the logo picture. alt="" because the name is written next to it */}
+        {/* alt is empty because the name is written next to the logo */}
         <img className="navbar-logo-img" src={logo} alt="" />
         Sip &amp; Sleep
       </Link>
@@ -34,7 +35,6 @@ function Navbar() {
           <AboutUsModal />
         </li>
         <li>
-          {/* NEW: a door-with-arrow icon and a thin frame, so Log out is easy to find */}
           <button
             type="button"
             className="navbar-logout"

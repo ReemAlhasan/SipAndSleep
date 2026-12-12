@@ -1,13 +1,15 @@
-import { useState } from 'react'
-import './AboutUs.css'
+import { useState } from "react";
+import "./AboutUs.css";
 
 function AboutUsModal() {
   // true = the pop-up is showing, false = it's hidden
-  const [isOpen, setIsOpen] = useState(false)
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
     <>
-      <button className="navbar-button" onClick={() => setIsOpen(true)}>About Us</button>
+      <button className="navbar-button" onClick={() => setIsOpen(true)}>
+        About Us
+      </button>
 
       {isOpen && (
         <>
@@ -25,11 +27,11 @@ function AboutUsModal() {
             <h3>What is Sip &amp; Sleep?</h3>
             <p>
               Sip &amp; Sleep helps you keep track of three simple habits: how
-              much water you drink, how you sleep and how you feel. Logging
-              your day takes less than a minute.
+              much water you drink, how you sleep and how you feel. Logging your
+              day takes less than a minute.
             </p>
 
-           <h3>How to use it</h3>
+            <h3>How to use it</h3>
             <p>
               Start on Home and log your water, sleep and mood. Today&apos;s
               Summary shows how your day is going, and History shows your last
@@ -43,7 +45,7 @@ function AboutUsModal() {
         </>
       )}
     </>
-  )
+  );
 }
 
-export default AboutUsModal
+export default AboutUsModal;

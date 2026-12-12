@@ -1,17 +1,14 @@
-// Shared components: small building blocks used on the Water, Sleep and Mood pages.
-// Each one is written once here and used on several pages with different props.
+// Small components that are used on several pages.
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 import type { AccentColor } from "../types";
 import "./Shared.css";
 
-// ---------- 1. PageHeader: the small coloured label + the big glowing question ----------
-
-// Props: what each page sends into its header
+// The coloured label and the big question at the top of a page
 interface PageHeaderProps {
-  label: string; // the small word on top, e.g. "WATER"
-  question: string; // the big question, e.g. "How much have you sipped today?"
-  color: AccentColor; // which page colour: "water", "sleep" or "mood"
+  label: string;
+  question: string;
+  color: AccentColor;
 }
 
 export function PageHeader({ label, question, color }: PageHeaderProps) {
@@ -23,19 +20,16 @@ export function PageHeader({ label, question, color }: PageHeaderProps) {
   );
 }
 
-// ---------- 2. GlowButton: a 3D button like the cards on Home ----------
-
-// Props: what a page sends into the button
+// A 3D button. "outline" is the dark version, "pulse" makes it glow.
 interface GlowButtonProps {
-  color: AccentColor; // "water", "sleep" or "mood"
-  variant?: "main" | "outline"; // main = filled 3D button, outline = dark with a coloured edge
-  onClick: () => void; // what happens on click
-  disabled?: boolean; // true = greyed out, can't be clicked
-  pulse?: boolean; // true = glows softly, e.g. when there is something to save
-  children: ReactNode; // the text inside the button
+  color: AccentColor;
+  variant?: "main" | "outline";
+  onClick: () => void;
+  disabled?: boolean;
+  pulse?: boolean;
+  children: ReactNode;
 }
 
-// The ? means the prop can be left out; then the default after = is used.
 export function GlowButton({
   color,
   variant = "main",
@@ -44,12 +38,10 @@ export function GlowButton({
   pulse = false,
   children,
 }: GlowButtonProps) {
-  // Build the class names from the props,
-  // e.g. "glow-button glow-button-main glow-button-water"
   let className =
     "glow-button glow-button-" + variant + " glow-button-" + color;
   if (pulse) {
-    className = className + " glow-button-pulse";
+    className += " glow-button-pulse";
   }
 
   return (
@@ -64,15 +56,8 @@ export function GlowButton({
   );
 }
 
-// ---------- 3. SavedMessage: the "✓ Saved" pill ----------
-
-// Props: what a page sends in
-interface SavedMessageProps {
-  color: AccentColor; // "water", "sleep" or "mood"
-}
-
-// role="status" = a screen reader reads it out loud
-export function SavedMessage({ color }: SavedMessageProps) {
+// Shown after saving. role="status" lets screen readers announce it.
+export function SavedMessage({ color }: { color: AccentColor }) {
   return (
     <p className={"saved-message saved-message-" + color} role="status">
       ✓ Saved
@@ -80,14 +65,8 @@ export function SavedMessage({ color }: SavedMessageProps) {
   );
 }
 
-// ---------- 4. BackHome: a small "← Home" pill at the top of a page ----------
-
-interface BackHomeProps {
-  color: AccentColor; // "water", "sleep" or "mood": the glow on hover
-}
-
-// A Link (not a button), because it takes you to another page
-export function BackHome({ color }: BackHomeProps) {
+// Link back to the home page, shown in the top left corner
+export function BackHome({ color }: { color: AccentColor }) {
   return (
     <Link to="/" className={"back-home back-home-" + color}>
       <svg viewBox="0 0 24 24" aria-hidden="true">

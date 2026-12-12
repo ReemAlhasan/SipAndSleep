@@ -1,13 +1,23 @@
-/* Färger från moodboarden
-   Natt:   #141a33  #1f2a55  #22396e
+/* Colours from our moodboard
+   Night:  #141a33  #1f2a55  #22396e
    Neon:   #6db6ff
-   Water:  #4fb3ff (mörk #1f7fd1)
-   Sleep:  #8b7cf6 (mörk #5a48d6)
-   Mood:   #f5bd4f (mörk #c98a12) */
+   Water:  #4fb3ff (dark #1f7fd1)
+   Sleep:  #8b7cf6 (dark #5a48d6)
+   Mood:   #f5bd4f (dark #c98a12) */
 
-/* ---------- Sidan: natthimmel med vågor längst ner ----------
-   height: 100vh = sidan är exakt lika hög som skärmen.
-   box-sizing: border-box = padding räknas in i höjden, så att det inte blir scroll. */
+/* Only on Home: the menu and the page together fill exactly one screen */
+body:has(.home) #root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+body:has(.home) #root > main {
+  flex: 1;
+  display: flex;
+}
+
+/* Night sky with waves at the bottom */
 .home {
   flex: 1;
   box-sizing: border-box;
@@ -29,7 +39,7 @@
   text-align: center;
 }
 
-/* ---------- Rubrik med neonsken, som på moodboarden ---------- */
+/* ---------- Title ---------- */
 .title {
   margin: 0;
   font-size: 46px;
@@ -41,7 +51,6 @@
     0 0 24px #6db6ff;
 }
 
-/* NEW: a thin line – the text – a thin line, side by side */
 .subtitle-row {
   display: flex;
   align-items: center;
@@ -50,8 +59,7 @@
   margin-top: 18px;
 }
 
-/* Small spaced capitals with a colour fade: blue → purple → gold
-   (the three page colours). The fade is painted inside the letters. */
+/* The gradient (blue, purple, gold) is clipped to the letters */
 .subtitle {
   margin: 0;
   font-size: 15px;
@@ -64,7 +72,6 @@
   color: transparent;
 }
 
-/* The two thin lines fade out towards the edges */
 .subtitle-line {
   width: 70px;
   height: 1.5px;
@@ -78,19 +85,7 @@
   background: linear-gradient(90deg, #f5bd4f, rgba(245, 189, 79, 0));
 }
 
-/* On phones: smaller text and no lines, so it fits on one row */
-@media (max-width: 700px) {
-  .subtitle-line {
-    display: none;
-  }
-
-  .subtitle {
-    font-size: 12px;
-    letter-spacing: 3px;
-  }
-}
-
-/* ---------- De tre korten bredvid varandra ---------- */
+/* ---------- The three cards ---------- */
 .card-list {
   display: flex;
   justify-content: center;
@@ -99,9 +94,8 @@
   margin-top: 40px;
 }
 
-/* ---------- Ett kort: 3D-knapp ----------
-   Ljus linje upptill = ljuset träffar knappen.
-   Mörk kant nedtill = knappens "botten", så att den ser upphöjd ut. */
+/* A light line at the top and a dark edge at the bottom make the card
+   look raised. --edge and --glow are set for each colour below. */
 .card {
   width: 280px;
   height: 280px;
@@ -113,9 +107,32 @@
   gap: 6px;
   color: #ffffff;
   text-decoration: none;
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.45),
+    0 10px 0 var(--edge),
+    0 18px 30px rgba(10, 14, 35, 0.45);
   transition:
     transform 0.2s,
     box-shadow 0.2s;
+}
+
+.card-water {
+  --edge: #1f7fd1;
+  --glow: #4fb3ff;
+  background: linear-gradient(160deg, #d6eeff -30%, #4fb3ff 45%, #1f7fd1 100%);
+}
+
+.card-sleep {
+  --edge: #5a48d6;
+  --glow: #8b7cf6;
+  background: linear-gradient(160deg, #e6e1ff -30%, #8b7cf6 45%, #5a48d6 100%);
+}
+
+.card-mood {
+  --edge: #c98a12;
+  --glow: #f5bd4f;
+  color: #3a2a05; /* dark text is easier to read on yellow */
+  background: linear-gradient(160deg, #fff1cf -30%, #f5bd4f 45%, #c98a12 100%);
 }
 
 .card-icon {
@@ -128,6 +145,10 @@
   margin: 0;
   font-size: 24px;
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+.card-mood .card-label {
+  text-shadow: none;
 }
 
 .card-status {
@@ -144,84 +165,20 @@
   font-weight: bold;
 }
 
-/* ---------- Färg per kort: blått = vatten, lila = sömn, gult = humör ---------- */
-.card-water {
-  background: linear-gradient(160deg, #d6eeff -30%, #4fb3ff 45%, #1f7fd1 100%);
-  box-shadow:
-    inset 0 3px 0 rgba(255, 255, 255, 0.45),
-    0 10px 0 #1f7fd1,
-    0 18px 30px rgba(10, 14, 35, 0.45);
-}
-
-.card-sleep {
-  background: linear-gradient(160deg, #e6e1ff -30%, #8b7cf6 45%, #5a48d6 100%);
-  box-shadow:
-    inset 0 3px 0 rgba(255, 255, 255, 0.45),
-    0 10px 0 #5a48d6,
-    0 18px 30px rgba(10, 14, 35, 0.45);
-}
-
-.card-mood {
-  color: #3a2a05; /* mörk text på gult, så att den syns tydligt */
-  background: linear-gradient(160deg, #fff1cf -30%, #f5bd4f 45%, #c98a12 100%);
-  box-shadow:
-    inset 0 3px 0 rgba(255, 255, 255, 0.45),
-    0 10px 0 #c98a12,
-    0 18px 30px rgba(10, 14, 35, 0.45);
-}
-
-/* ---------- Hover: kortet lyfts, får en vit ram och lyser i sin egen färg ----------
-   :focus-visible = samma effekt när man tabbar dit med tangentbordet. */
+/* Hover (or keyboard focus): the card lifts, gets a white frame
+   and glows in its own colour */
 .card:hover,
 .card:focus-visible {
   transform: translateY(-8px);
   outline: none;
-}
-
-.card-water:hover,
-.card-water:focus-visible {
   box-shadow:
-    0 10px 0 #1f7fd1,
+    0 10px 0 var(--edge),
     0 0 0 4px #ffffff,
-    0 0 44px 10px #4fb3ff;
+    0 0 44px 10px var(--glow);
 }
 
-.card-sleep:hover,
-.card-sleep:focus-visible {
-  box-shadow:
-    0 10px 0 #5a48d6,
-    0 0 0 4px #ffffff,
-    0 0 44px 10px #8b7cf6;
-}
-
-.card-mood:hover,
-.card-mood:focus-visible {
-  box-shadow:
-    0 10px 0 #c98a12,
-    0 0 0 4px #ffffff,
-    0 0 44px 10px #f5bd4f;
-}
-
-.card-mood .card-label {
-  text-shadow: none;
-}
-
-/* Loggknappen blir vit vid hover, så att man ser vad som händer */
 .card:hover .card-action,
 .card:focus-visible .card-action {
   background-color: #ffffff;
   color: #1b2340;
-}
-
-/* NEW: only when Home is shown, the menu + Home together fill exactly one screen */
-body:has(.home) #root {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-/* NEW: the box around Home (in App.tsx) takes all the space under the menu */
-body:has(.home) #root > main {
-  flex: 1;
-  display: flex;
 }

@@ -1,7 +1,4 @@
-/* Styles for the Today's Summary page. All class names start with "today-"
-   so they don't affect the other pages. */
-
-/* ---------- No extra scrolling (the same trick as on Home and Mood) ---------- */
+/* Makes the page exactly as tall as the screen, so there is no scrolling */
 body:has(.today-page) #root {
   min-height: 100vh;
   display: flex;
@@ -13,13 +10,11 @@ body:has(.today-page) #root > main {
   display: flex;
 }
 
-/* ---------- The page: the same night sky as the rest of the app ---------- */
 .today-page {
-  position: relative; /* NEW: so the stars can sit at the bottom */
-  overflow: hidden; /* NEW: the stars' glow must not stick out */
+  overflow: hidden; /* keeps the glow of the stars inside the page */
   flex: 1;
   box-sizing: border-box;
-  padding: 24px 64px 170px; /* NEW: room at the bottom for the stars */
+  padding: 24px 64px 170px; /* room for the stars at the bottom */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -34,7 +29,6 @@ body:has(.today-page) #root > main {
   font-size: 18px;
 }
 
-/* ---------- The three cards side by side (on a phone: under each other) ---------- */
 .today-cards {
   display: flex;
   flex-wrap: wrap;
@@ -42,11 +36,11 @@ body:has(.today-page) #root > main {
   gap: 28px;
 }
 
-/* One card: dark glass with a coloured edge and a 3D bottom.
-   It is a Link, so the text must not be underlined or blue. */
+/* ---------- Cards (they are links) ----------
+   --glow is the colour of the glow on hover, set for each card below */
 .today-card,
 .today-note {
-  position: relative; /* so the arrow can sit in the corner */
+  position: relative;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -68,12 +62,18 @@ body:has(.today-page) #root > main {
   width: 300px;
 }
 
-/* Hover (and Tab with the keyboard): the card lifts and glows */
 .today-card:hover,
 .today-card:focus-visible,
 .today-note:hover,
 .today-note:focus-visible {
   transform: translateY(-6px);
+}
+
+.today-card:hover,
+.today-note:hover {
+  box-shadow:
+    0 10px 0 #141a33,
+    0 0 30px var(--glow);
 }
 
 .today-card:focus-visible,
@@ -82,7 +82,7 @@ body:has(.today-page) #root > main {
   outline-offset: 4px;
 }
 
-/* ---------- The small arrow in the corner = "you can click this" ---------- */
+/* Arrow in the top right corner, brighter on hover */
 .today-arrow {
   position: absolute;
   top: 16px;
@@ -94,7 +94,7 @@ body:has(.today-page) #root > main {
   height: 30px;
   border-radius: 50%;
   border: 1.5px solid rgba(234, 242, 255, 0.25);
-  color: rgba(234, 242, 255, 0.55); /* quiet until you hover */
+  color: rgba(234, 242, 255, 0.55);
   transition:
     color 0.2s,
     background-color 0.2s;
@@ -110,7 +110,6 @@ body:has(.today-page) #root > main {
   stroke-linejoin: round;
 }
 
-/* On hover the arrow gets brighter */
 .today-card:hover .today-arrow,
 .today-note:hover .today-arrow {
   color: #ffffff;
@@ -145,7 +144,6 @@ body:has(.today-page) #root > main {
   color: #9fb3d9;
 }
 
-/* The empty bar, and the part that fills up */
 .today-bar {
   height: 12px;
   border-radius: 999px;
@@ -156,20 +154,15 @@ body:has(.today-page) #root > main {
   border-radius: 999px;
 }
 
-/* ---------- Water: blue ---------- */
+/* ---------- Water (blue) ---------- */
 .today-card-water {
+  --glow: rgba(79, 179, 255, 0.5);
   border-color: rgba(79, 179, 255, 0.4);
   background: linear-gradient(
     160deg,
     rgba(79, 179, 255, 0.18),
     rgba(31, 42, 85, 0.6) 60%
   );
-}
-
-.today-card-water:hover {
-  box-shadow:
-    0 10px 0 #141a33,
-    0 0 30px rgba(79, 179, 255, 0.5);
 }
 
 .today-card-water .today-label,
@@ -186,20 +179,15 @@ body:has(.today-page) #root > main {
   box-shadow: 0 0 12px rgba(79, 179, 255, 0.8);
 }
 
-/* ---------- Sleep: purple ---------- */
+/* ---------- Sleep (purple) ---------- */
 .today-card-sleep {
+  --glow: rgba(139, 124, 246, 0.55);
   border-color: rgba(139, 124, 246, 0.45);
   background: linear-gradient(
     160deg,
     rgba(139, 124, 246, 0.2),
     rgba(31, 42, 85, 0.6) 60%
   );
-}
-
-.today-card-sleep:hover {
-  box-shadow:
-    0 10px 0 #141a33,
-    0 0 30px rgba(139, 124, 246, 0.55);
 }
 
 .today-card-sleep .today-label,
@@ -216,7 +204,6 @@ body:has(.today-page) #root > main {
   box-shadow: 0 0 12px rgba(139, 124, 246, 0.85);
 }
 
-/* The small moons: an outline, or filled and glowing when lit */
 .today-moons {
   display: flex;
   align-items: center;
@@ -243,8 +230,9 @@ body:has(.today-page) #root > main {
   color: #c9bfff;
 }
 
-/* ---------- Mood: gold ---------- */
+/* ---------- Mood (gold) ---------- */
 .today-card-mood {
+  --glow: rgba(245, 189, 79, 0.45);
   border-color: rgba(245, 189, 79, 0.4);
   background: linear-gradient(
     160deg,
@@ -253,17 +241,11 @@ body:has(.today-page) #root > main {
   );
 }
 
-.today-card-mood:hover {
-  box-shadow:
-    0 10px 0 #141a33,
-    0 0 30px rgba(245, 189, 79, 0.45);
-}
-
-.today-card-mood .today-label {
+.today-card-mood .today-label,
+.today-note .today-label {
   color: #f5bd4f;
 }
 
-/* The 5 small faces: grey, and the chosen one on a gold tile */
 .today-faces {
   display: flex;
   gap: 6px;
@@ -286,18 +268,13 @@ body:has(.today-page) #root > main {
   box-shadow: 0 0 14px rgba(245, 189, 79, 0.6);
 }
 
-/* ---------- The note: a notebook page, in gold ---------- */
+/* ---------- Note ---------- */
 .today-note {
+  --glow: rgba(245, 189, 79, 0.35);
   width: 956px;
   max-width: 100%;
   border-color: rgba(245, 189, 79, 0.3);
   background: rgba(20, 26, 51, 0.55);
-}
-
-.today-note:hover {
-  box-shadow:
-    0 10px 0 #141a33,
-    0 0 30px rgba(245, 189, 79, 0.35);
 }
 
 .today-note-top {
@@ -305,10 +282,6 @@ body:has(.today-page) #root > main {
   justify-content: space-between;
   align-items: center;
   padding-right: 44px; /* room for the arrow */
-}
-
-.today-note .today-label {
-  color: #f5bd4f;
 }
 
 .today-pen {
@@ -321,7 +294,7 @@ body:has(.today-page) #root > main {
   stroke-linejoin: round;
 }
 
-/* Thin lines every 32px, like in a notebook */
+/* Lines every 32px like a notebook, same as the note box on Mood */
 .today-note-text {
   margin: 0;
   padding: 0 16px;
@@ -338,10 +311,9 @@ body:has(.today-page) #root > main {
     rgba(234, 242, 255, 0.05);
   font-size: 16px;
   line-height: 32px;
-  overflow-wrap: anywhere; /* long words do not stick out */
+  overflow-wrap: anywhere; /* long words break instead of sticking out */
 }
 
-/* "No note yet" is a bit dimmer */
 .today-note-text.empty {
   color: #9fb3d9;
 }
@@ -351,79 +323,5 @@ body:has(.today-page) #root > main {
   .today-note,
   .today-arrow {
     transition: none;
-  }
-}
-
-/* Smaller side space on phones */
-@media (max-width: 600px) {
-  .today-page {
-    padding: 24px 16px 40px;
-  }
-}
-
-/* ---------- NEW: the note of a day ---------- */
-
-/* "Note ▾": a quiet button with a gold edge */
-.history-note-button {
-  padding: 8px 14px;
-  border: 2px solid #f5bd4f;
-  border-radius: 12px;
-  background: none;
-  color: #8a5a00;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-/* Light gold on hover, and while the note is open */
-.history-note-button:hover,
-.history-note-button[aria-expanded="true"] {
-  background-color: #fff1cf;
-}
-
-.history-note-button:focus-visible {
-  outline: 3px solid #3f6fb8;
-  outline-offset: 3px;
-}
-
-/* "No note": quiet grey text, as wide as the button so rows line up */
-.history-no-note {
-  min-width: 96px;
-  text-align: center;
-  font-size: 13px;
-  color: #9aa6c2;
-}
-
-/* The note itself: takes a whole row under the day (flex-basis: 100%) */
-.history-note {
-  flex-basis: 100%;
-  margin: 0;
-  padding: 14px 18px;
-  border-radius: 16px;
-  border-left: 4px solid #f5bd4f;
-  background-color: #fff7e3;
-  color: #3a2a05;
-  font-size: 16px;
-  line-height: 1.6;
-  overflow-wrap: anywhere; /* long words do not stick out */
-  animation: history-note-open 0.3s ease-out;
-}
-
-/* The note slides in softly */
-@keyframes history-note-open {
-  from {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .history-note {
-    animation: none;
   }
 }

@@ -1,17 +1,15 @@
-// MoonRating: 5 moons to rate your sleep, and a word under them.
+// Rate your sleep with 1 to 5 moons. The word under them shows the rating.
 import "./MoonRating.css";
 
-// The word for each rating: 1 moon = "Terrible" … 5 moons = "Great"
 const MOON_WORDS = ["Terrible", "Bad", "Okay", "Good", "Great"];
 const MOONS = [1, 2, 3, 4, 5];
 
 interface MoonRatingProps {
-  value: number; // how many moons are chosen (0 = none yet)
-  onPick: (value: number) => void; // what happens when you tap a moon
+  value: number; // 0 = nothing picked yet
+  onPick: (value: number) => void;
 }
 
 function MoonRating({ value, onPick }: MoonRatingProps) {
-  // The word under the moons changes with the rating
   let word = "Pick 1 to 5";
   if (value > 0) {
     word = MOON_WORDS[value - 1];
@@ -24,7 +22,6 @@ function MoonRating({ value, onPick }: MoonRatingProps) {
           <button
             key={moon}
             type="button"
-            // every moon up to the chosen one lights up
             className={moon <= value ? "moon moon-lit" : "moon"}
             onClick={() => onPick(moon)}
             aria-label={"Rate " + moon + " out of 5: " + MOON_WORDS[moon - 1]}
@@ -37,7 +34,7 @@ function MoonRating({ value, onPick }: MoonRatingProps) {
         ))}
       </div>
 
-      {/* key={value}: a new word = a new element, so the pop plays again */}
+      {/* key makes React create a new element, so the animation plays again */}
       <p className="moon-word" key={value}>
         {word}
       </p>

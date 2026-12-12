@@ -1,12 +1,8 @@
-// Decorations: the moving things at the bottom of the pages.
-// They are just decoration, so screen readers skip them (aria-hidden).
-// Used like this:  <FairyLights />  or  <TwinkleStars count={60} />
+// Animated decorations at the bottom of some pages.
+// aria-hidden because they are only decoration.
 import "./Decorations.css";
 
-// ---------- 1. FairyLights: a wire with twinkling lights (Sleep, Log in) ----------
-
-// One object per light: bottom = how high it hangs (px),
-// delay = when it starts to twinkle (s)
+// Height (px) and animation delay (s) for each light on the wire
 const LIGHTS = [
   { bottom: 92, delay: 2.2 },
   { bottom: 74, delay: 1.3 },
@@ -30,10 +26,10 @@ const LIGHTS = [
   { bottom: 111, delay: 2.0 },
 ];
 
+// A wire with twinkling lights (Sleep and Log in)
 export function FairyLights() {
   return (
     <div className="fairy-lights" aria-hidden="true">
-      {/* the thin, curved wire */}
       <svg
         className="fairy-wire"
         viewBox="0 0 1280 150"
@@ -56,39 +52,35 @@ export function FairyLights() {
   );
 }
 
-// ---------- 2. TwinkleStars: small stars, more and bigger at the bottom (Today, Mood) ----------
-
-// A small math trick. It gives a number between 0 and 1 that looks
-// random, but is the same every time for the same n (so the stars never jump).
+// Gives a number between 0 and 1 that looks random but is always the same
+// for the same n, so the stars stay in the same place when the page reloads.
 function fakeRandom(n: number): number {
   const x = Math.sin(n * 12.9898) * 43758.5453;
-  return x - Math.floor(x); // keep only the part after the decimal point
+  return x - Math.floor(x);
 }
 
 interface Star {
-  left: number; // % from the left
-  bottom: number; // px from the bottom
-  size: number; // px
-  delay: number; // s
+  left: number;
+  bottom: number;
+  size: number;
+  delay: number;
 }
 
 interface TwinkleStarsProps {
-  count: number; // how many stars
-  glow?: boolean; // true = a soft white light behind the stars (Mood)
+  count: number;
+  glow?: boolean; // adds a soft white light behind the stars
 }
 
+// Twinkling stars, more and bigger at the bottom (Today and Mood)
 export function TwinkleStars({ count, glow = false }: TwinkleStarsProps) {
   const stars: Star[] = [];
   for (let i = 0; i < count; i++) {
-    // Left to right: the width is cut into narrow strips, one star in each,
-    // a little to the left or right inside its strip. No empty corners.
+    // One star in each narrow strip of the width, so there are no gaps
     const left = ((i + fakeRandom(i + 1)) / count) * 100;
-
-    // Height: t × t makes most stars land near the bottom, a few higher up
+    // t * t puts most of the stars close to the bottom
     const t = fakeRandom(i + 101);
     const bottom = 4 + t * t * 120;
 
-    // Bigger stars at the bottom, smaller and smaller higher up
     let size = 2;
     if (bottom < 35) {
       size = 4;
@@ -101,10 +93,8 @@ export function TwinkleStars({ count, glow = false }: TwinkleStarsProps) {
 
   return (
     <div className="twinkle-stars" aria-hidden="true">
-      {/* The soft white light (only when glow is true) */}
       {glow && <div className="twinkle-fade"></div>}
       {glow && <div className="twinkle-glow"></div>}
-
       {stars.map((star, index) => (
         <span
           key={index}

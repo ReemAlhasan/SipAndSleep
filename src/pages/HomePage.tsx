@@ -1,16 +1,15 @@
-import { useEffect, useState } from "react"; // NEW
+import { useEffect, useState } from "react";
 import LogCard from "../components/LogCard";
-import { getToday } from "../services/entries"; // NEW
+import { getToday } from "../services/entries";
 import type { DayEntry } from "../types";
 import waterIcon from "../assets/water.svg";
 import moonIcon from "../assets/moon.svg";
 import smileIcon from "../assets/smile.svg";
 import "./HomePage.css";
 
-// NEW: same words as on the Mood page, from score 1 to 5
 const moodWords = ["Terrible", "Bad", "Okay", "Good", "Great"];
 
-// Functions that turn the data into the text on the cards
+// Turn today's values into the text shown on the cards
 function waterText(glasses: number): string {
   if (glasses === 0) {
     return "Not logged yet";
@@ -30,14 +29,12 @@ function moodText(mood: number): string {
   if (mood === 0) {
     return "Not logged yet";
   }
-  return moodWords[mood - 1]; // NEW: a word instead of "4 / 5"
+  return moodWords[mood - 1];
 }
 
 function HomePage() {
-  // NEW: today's saved values. null = still loading
-  const [today, setToday] = useState<DayEntry | null>(null);
+  const [today, setToday] = useState<DayEntry | null>(null); // null while loading
 
-  // NEW: when the page opens, get today's values from the database
   useEffect(() => {
     async function loadToday() {
       const savedDay = await getToday();
@@ -49,7 +46,6 @@ function HomePage() {
   return (
     <main className="home">
       <h1 className="title">How’s Your Day Going?</h1>
-      {/* NEW: spaced capitals between two thin lines */}
       <div className="subtitle-row">
         <span className="subtitle-line subtitle-line-left"></span>
         <p className="subtitle">Drink well · Sleep well · Feel well</p>

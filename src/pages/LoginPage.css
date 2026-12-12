@@ -1,13 +1,9 @@
-/* Styles for the Log in page. All class names start with "login-"
-   so they don't affect the other pages. */
-
-/* ---------- The page: night sky, two sides next to each other ---------- */
+/* Two sides next to each other on a night sky */
 .login-page {
-  position: relative; /* so the fairy lights can sit at the bottom */
   overflow: hidden;
   min-height: 100vh;
   box-sizing: border-box;
-  padding: 40px 64px 170px; /* room at the bottom for the lights */
+  padding: 40px 64px 170px; /* room for the fairy lights */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -45,7 +41,6 @@
   text-shadow: 0 0 16px rgba(109, 182, 255, 0.7);
 }
 
-/* The big glowing headline, like the questions on the other pages */
 .login-headline {
   margin: 0;
   font-size: 40px;
@@ -58,7 +53,6 @@
     0 0 24px #6db6ff;
 }
 
-/* The three coloured pills: Water, Sleep, Mood */
 .login-pills {
   display: flex;
   flex-direction: column;
@@ -80,7 +74,7 @@
   color: #eaf2ff;
 }
 
-/* A small 3D square with the icon, in the part's own colour */
+/* Small raised square with the icon */
 .login-pill-icon {
   display: flex;
   align-items: center;
@@ -111,9 +105,10 @@
   box-shadow: 0 5px 0 #c98a12;
 }
 
-/* ---------- Right side: the form in a dark glass card ---------- */
+/* ---------- Right side ---------- */
+/* z-index keeps the form above the fairy lights */
 .login-card {
-  position: relative; /* stays on top of the lights */
+  position: relative;
   z-index: 1;
   width: 420px;
   max-width: 100%;
@@ -130,7 +125,6 @@
     0 20px 40px rgba(10, 14, 35, 0.5);
 }
 
-/* The two tabs: Log in / Create account */
 .login-tabs {
   display: flex;
   padding: 4px;
@@ -151,7 +145,6 @@
   cursor: pointer;
 }
 
-/* The chosen tab is filled with blue */
 .login-tab.selected {
   background: linear-gradient(160deg, #d6eeff -30%, #4fb3ff 45%, #1f7fd1 100%);
   color: #ffffff;
@@ -169,7 +162,6 @@
   color: #9fb3d9;
 }
 
-/* One field: the label on top, the box under it */
 .login-field {
   display: flex;
   flex-direction: column;
@@ -198,7 +190,6 @@
   color: #7f8fb5;
 }
 
-/* The box you are typing in glows blue */
 .login-input:focus {
   outline: none;
   border-color: #6db6ff;
@@ -211,7 +202,6 @@
   color: #9fb3d9;
 }
 
-/* A soft red box when something went wrong */
 .login-error {
   margin: 0;
   padding: 10px 14px;
@@ -223,7 +213,7 @@
   font-weight: 600;
 }
 
-/* The big blue 3D button, the same look as on the other pages */
+/* Same look as the main buttons on the other pages */
 .login-button {
   min-height: 54px;
   border: none;
@@ -259,31 +249,5 @@
   .login-input,
   .login-button {
     transition: none;
-  }
-}
-
-/* ---------- Narrow window / phone: the two sides go under each other ---------- */
-@media (max-width: 900px) {
-  .login-page {
-    flex-direction: column;
-    gap: 32px;
-    padding: 32px 16px 170px;
-  }
-
-  .login-intro {
-    width: 420px;
-  }
-
-  .login-logo {
-    width: 64px;
-    height: 64px;
-  }
-
-  .login-name {
-    font-size: 26px;
-  }
-
-  .login-headline {
-    font-size: 30px;
   }
 }

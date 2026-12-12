@@ -4,13 +4,12 @@ import { deleteEntry, getAllDays } from "../services/entries";
 import type { DayEntry } from "../types";
 import "./HistoryPage.css";
 
-// Same emojis as on the Mood page, from worst (score 1) to best (score 5)
+// Same faces as on the Mood page, score 1 to 5
 const moods = ["😞", "😕", "😐", "🙂", "😄"];
 
-// The goal for one day, same as on the Today page
-const waterGoal = 8;
+const waterGoal = 8; // glasses per day
 
-// Turn a Date into text like "2026-12-03", the same way the database does
+// Date -> "2026-12-03", the same format as in the database
 function toDateText(date: Date): string {
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, "0");
@@ -18,7 +17,7 @@ function toDateText(date: Date): string {
   return `${year}-${month}-${day}`;
 }
 
-// The first day of "this week" = 6 days ago. Today + 6 days back = 7 days.
+// "This week" = today and the 6 days before
 const weekStartDate = new Date();
 weekStartDate.setDate(weekStartDate.getDate() - 6);
 const weekStart = toDateText(weekStartDate);
@@ -33,8 +32,7 @@ function formatDate(dateText: string): string {
   });
 }
 
-// The average of some numbers, with one decimal, e.g. 6.5
-// 0 means "not logged", so those days are skipped.
+// Average with one decimal. Days with 0 were not logged, so they are skipped.
 function average(numbers: number[]): number {
   const logged = numbers.filter((number) => number > 0);
   if (logged.length === 0) {
@@ -44,17 +42,17 @@ function average(numbers: number[]): number {
   return Math.round((total / logged.length) * 10) / 10;
 }
 
-// ---------- A small bar chart, used twice: for water and for sleep ----------
+// ---------- Bar chart (used for both water and sleep) ----------
 
 interface Bar {
-  label: string; // shown under the bar, e.g. "Thu"
-  value: number; // the height, e.g. 6 glasses
+  label: string; // e.g. "Thu"
+  value: number;
 }
 
 interface BarChartProps {
   title: string;
   bars: Bar[];
-  max: number; // the value that fills the whole height
+  max: number; // this value gives a full bar
   unit: string; // e.g. "glasses" or "h"
 }
 
@@ -68,7 +66,6 @@ function BarChart({ title, bars, max, unit }: BarChartProps) {
           <div className="history-bar-column" key={bar.label}>
             <span className="history-bar-value">{bar.value}</span>
 
-            {/* The bar is as high as the value: max = 100% */}
             <div className="history-bar-track">
               <div
                 className="history-bar"
@@ -85,24 +82,15 @@ function BarChart({ title, bars, max, unit }: BarChartProps) {
   );
 }
 
-// ---------- The History page ----------
-
 function HistoryPage() {
-  // "week" = the last 7 days, "all" = every saved day
   const [period, setPeriod] = useState<"week" | "all">("week");
-  // The days from the database, newest first
-  const [days, setDays] = useState<DayEntry[]>([]);
-  // true while we wait for the database
+  const [days, setDays] = useState<DayEntry[]>([]); // newest first
   const [loading, setLoading] = useState(true);
-  // Text shown if something goes wrong
   const [errorMessage, setErrorMessage] = useState("");
+  const [openDate, setOpenDate] = useState(""); // the day whose note is open
 
-  // NEW: which day's note is open ("" = none)
-  const [openDate, setOpenDate] = useState("");
-
-  // NEW: get ALL days from the database once, when the page opens.
-  // "Last 7 days" and "All time" then only choose which days to show,
-  // so the page does not have to load (and flicker) again.
+  // All days are loaded once. The tabs only choose which of them to show,
+  // so nothing has to load again when you switch.
   useEffect(() => {
     async function loadDays() {
       try {
@@ -115,12 +103,7 @@ function HistoryPage() {
     loadDays();
   }, []);
 
-  // When you click "Last 7 days" or "All time": only the list changes
-  function choosePeriod(newPeriod: "week" | "all") {
-    setPeriod(newPeriod);
-  }
-
-  // NEW: open a day's note, or close it if it is already open
+  // Opens the note, or closes it if it is already open
   function toggleNote(date: string) {
     if (openDate === date) {
       setOpenDate("");
@@ -129,7 +112,6 @@ function HistoryPage() {
     }
   }
 
-  // When you click "Delete" on a day
   async function handleDelete(date: string) {
     const sure = window.confirm(
       "Delete everything logged on " + formatDate(date) + "?",
@@ -139,22 +121,20 @@ function HistoryPage() {
     }
     try {
       await deleteEntry(date);
-      // Remove the day from the list on the screen too
       setDays(days.filter((day) => day.date !== date));
     } catch {
       setErrorMessage("Could not delete. Please try again.");
     }
   }
 
-  // This week = the days from weekStart until today, oldest first for the charts
+  // Oldest first, so the charts go from left to right
   const weekDays = days.filter((day) => day.date >= weekStart).reverse();
   const weekWater = average(weekDays.map((day) => day.water));
   const weekSleep = average(weekDays.map((day) => day.sleepHours));
 
-  // NEW: the days in the list: the last 7 days, or every day
   const shownDays = period === "week" ? weekDays.slice().reverse() : days;
 
-  // The averages for every saved day (only shown under "All time")
+  // Only shown under "All time"
   const allWater = average(days.map((day) => day.water));
   const allSleep = average(days.map((day) => day.sleepHours));
 
@@ -171,7 +151,6 @@ function HistoryPage() {
 
       {!loading && !errorMessage && (
         <>
-          {/* ---------- This week: averages and charts ---------- */}
           <section className="history-section">
             <h2 className="history-heading">This week</h2>
 
@@ -217,7 +196,6 @@ function HistoryPage() {
             )}
           </section>
 
-          {/* ---------- Your days: one card per day ---------- */}
           <section className="history-section">
             <div className="history-list-top">
               <h2 className="history-heading">Your days</h2>
@@ -227,7 +205,7 @@ function HistoryPage() {
                   className={
                     period === "week" ? "history-tab selected" : "history-tab"
                   }
-                  onClick={() => choosePeriod("week")}
+                  onClick={() => setPeriod("week")}
                 >
                   Last 7 days
                 </button>
@@ -235,7 +213,7 @@ function HistoryPage() {
                   className={
                     period === "all" ? "history-tab selected" : "history-tab"
                   }
-                  onClick={() => choosePeriod("all")}
+                  onClick={() => setPeriod("all")}
                 >
                   All time
                 </button>
@@ -277,7 +255,6 @@ function HistoryPage() {
                       {day.mood === 0 ? "–" : moods[day.mood - 1]}
                     </p>
 
-                    {/* NEW: a Note button if the day has a note */}
                     {day.note === "" ? (
                       <span className="history-no-note">No note</span>
                     ) : (
@@ -299,7 +276,6 @@ function HistoryPage() {
                       Delete
                     </button>
 
-                    {/* NEW: the note opens under the day */}
                     {openDate === day.date && (
                       <p className="history-note">{day.note}</p>
                     )}

@@ -6,12 +6,12 @@ import {
   SavedMessage,
   BackHome,
 } from "../components/Shared";
+import { TwinkleStars } from "../components/Decorations";
 import MoodTile from "../components/MoodTile";
 import NoteBox from "../components/NoteBox";
 import "./MoodPage.css";
-import { TwinkleStars } from "../components/Decorations";
 
-// The five choices, from worst (score 1) to best (score 5)
+// From worst (score 1) to best (score 5)
 const moods = [
   { emoji: "😞", label: "Terrible" },
   { emoji: "😕", label: "Bad" },
@@ -20,22 +20,16 @@ const moods = [
   { emoji: "😄", label: "Great" },
 ];
 
-// The note can be at most 500 letters
 const NOTE_MAX = 500;
 
 function MoodPage() {
-  // The picked mood's score, 1 to 5. 0 = nothing picked yet.
-  const [selectedMood, setSelectedMood] = useState(0);
-  // NEW: the note about the day
+  const [selectedMood, setSelectedMood] = useState(0); // 0 = nothing picked
   const [note, setNote] = useState("");
-  // NEW: true when something was changed but "Save" not pressed yet
-  const [hasChanges, setHasChanges] = useState(false);
-  // NEW: true right after a successful save (shows "✓ Saved")
+  const [hasChanges, setHasChanges] = useState(false); // changed but not saved
   const [isSaved, setIsSaved] = useState(false);
-  // Text shown if saving fails
   const [errorMessage, setErrorMessage] = useState("");
 
-  // When the page opens, show the mood and note already saved for today
+  // Load today's mood and note
   useEffect(() => {
     async function loadToday() {
       const today = await getToday();
@@ -45,8 +39,7 @@ function MoodPage() {
     loadToday();
   }, []);
 
-  // NEW: every change only updates the screen. Nothing is saved
-  // until the user presses "Save mood" (same as Water and Sleep).
+  // Changes are only shown on screen until "Save mood" is pressed
   function markChanged() {
     setHasChanges(true);
     setIsSaved(false);
@@ -62,7 +55,7 @@ function MoodPage() {
     markChanged();
   }
 
-  // NEW: save the mood AND the note together
+  // The mood and the note are saved together
   async function saveMood() {
     setErrorMessage("");
     try {
@@ -76,13 +69,11 @@ function MoodPage() {
 
   return (
     <div className="mood-page">
-      {/* NEW: a way back to Home */}
       <BackHome color="mood" />
+
       <div className="mood-content">
-        {/* The label and the question come from PageHeader */}
         <PageHeader label="MOOD" question="How does today feel?" color="mood" />
 
-        {/* NEW: the 5 tiles, made with .map() */}
         <div className="mood-tiles">
           {moods.map((mood, index) => (
             <MoodTile
@@ -95,10 +86,8 @@ function MoodPage() {
           ))}
         </div>
 
-        {/* NEW: the note about the day, max 300 letters */}
         <NoteBox value={note} maxLength={NOTE_MAX} onChange={changeNote} />
 
-        {/* NEW: the save button, centred at the very end (same as Water) */}
         <div className="mood-save-area">
           <GlowButton
             color="mood"
@@ -108,11 +97,8 @@ function MoodPage() {
           >
             Save mood
           </GlowButton>
-
           {hasChanges && <p className="mood-unsaved">Not saved yet</p>}
-
           {isSaved && <SavedMessage color="mood" />}
-
           {errorMessage && (
             <p className="mood-error" role="alert">
               {errorMessage}
@@ -121,8 +107,7 @@ function MoodPage() {
         </div>
       </div>
 
-      {/* NEW: a soft, shimmering white light at the bottom (decoration) */}
-      <TwinkleStars count={90} glow={true} />
+      <TwinkleStars count={90} glow />
     </div>
   );
 }
